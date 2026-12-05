@@ -3,7 +3,8 @@
 Bitta sahifali lead yig'uvchi landing (`index.html`, build kerak emas — istalgan statik hostingga yuklanadi).
 
 - `CONCEPT.md` — dizayn konsepsiyasi va sahifa tuzilishi
-- `assets/` — logotiplar va favicon
+- `assets/` — logotiplar, favicon, `img/` (stok rasmlar), `reels/` (Shorts muqovalari), `CREDITS.md`
+- Videolarni o'zgartirish: `index.html` dagi `CONFIG.VIDEOS`
 - `google-apps-script.gs` — leadlarni Google Sheets + Telegramga yuborish
 - `screenshots/` — desktop va mobil ko'rinish
 

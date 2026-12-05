@@ -5,41 +5,30 @@ Target reklamadan (Instagram / Facebook / Telegram / TikTok) kelgan odamdan **le
 ism + telefon raqam. Har bir ekranda bitta asosiy harakat bor — **"Joy band qilish"** tugmasi,
 u modal formani ochadi.
 
-## Vizual stil — "Toza minimalizm + Arka motivi"
-| Element | Qaror |
-|---|---|
-| Asosiy rang | Brend ko'ki `#285BFF` (logotipdan olingan) |
-| Aksent | Brend pushtisi `#FF00E8` — faqat kichik detallarda (nuqta, belgi) |
-| Fon | Iliq qumrang oq `#F7F4EE` + oq kartalar |
-| Qorong'i bloklar | To'q ko'k `#0B1640` (hero vizual, yakuniy CTA, footer) |
-| Oltin | `#C9A45C` — faqat Ka'ba kisvasi va mayda ziynat |
-| Shrift | Manrope (sarlavhalar 800, matn 400–600) |
-| Motiv | Masjid **arkasi** shaklidagi kartalar + 8 qirrali islomiy yulduz naqshi (juda och) |
-| Ikonkalar | Bir xil chiziqli SVG ikonkalar (emoji emas — barcha qurilmada bir xil ko'rinadi) |
+## Vizual stil (v2) — QClay uslubidagi "bento" minimalizm
+- Kulrang fon `#ECECEC`, ustida katta radiusli (40px) oq/och kulrang panellar, 12px oraliq.
+- Katta, yengil (400) sarlavhalar, qisqa harf oralig'i; bo'lim raqamlari `01.` `02.` ...
+- Pill-tugmalar va pill-statistika; oq doira ichidagi ↗ strelka.
+- Ranglar: brend ko'k `#285BFF`, qora `#0B0B0C`, pushti `#FF00E8` faqat nuqta-aksent.
+- Shrift: Outfit.
+- Haqiqiy kadrlar: Pexels stok rasmlari (Makka, Madina) + Centrum Holidays YouTube Shorts.
 
-## Sahifa tuzilishi (bitta sahifa)
-1. **Header** — logo, menyu, telefon, "Ariza qoldirish" tugmasi (yopishqoq).
-2. **Hero** — "Muqaddas Umra safariga biz bilan yo'l oling", Dekabr guruhi belgisi,
-   Toshkent–Jidda, 2 ta CTA (ariza / qo'ng'iroq), 3 ta asosiy fakt.
-   O'ng tomonda arka shaklidagi vizual: Ka'ba illyustratsiyasi + mehmonxona chiplari.
-3. **Xizmatlar lentasi** — paketga kiradigan xizmatlar qisqa qatorda.
-4. **Mehmonxonalar** — Madina: Taj Ward; Makka: Elaf Al Sagryah (Haramgacha 1.7 km).
-5. **STANDART paket** — 9 ta xizmat ikonka bilan + yon tomonda "Narxini bilish" CTA kartasi.
-6. **Bepul sovg'alar** — Abaya, Beyjik, Nimcha, Umra sumkasi.
-7. **Qanday ishlaydi** — 4 qadam: ariza → menejer qo'ng'irog'i → viza/chipta → safar.
-8. **Savol-javob** — eng ko'p beriladigan savollar (akkordeon).
-9. **Yakuniy CTA** — to'q ko'k blok, telefonlar va ariza tugmasi.
-10. **Footer**.
-11. **Mobil pastki panel** — "Qo'ng'iroq" + "Ariza qoldirish" (doim ko'rinadi).
+## Sahifa tuzilishi
+1. Header (pill) — logo, menyu, telefon, "Ariza qoldirish".
+2. Hero — chapda sarlavha va CTA, o'ngda Masjidul Haram tungi fotosi; 4 ta statistika pill.
+3. 01. Paket — ziyoratchilar fotosi + 9 xizmat jadvali.
+4. 02. Mehmonxonalar — Madina (Taj Ward), Makka (Elaf Al Sagryah, 1.7 km).
+5. STANDART paket (qora panel) + sovg'alar + ko'k "Narxini bilish" panel.
+6. 03. Safarlarimizdan lavhalar — haqiqiy Shorts videolar.
+7. 04. Ziyoratchilarimiz fikri — video-otzivlar.
+8. Umraga tayyorgarlik — mutaxassis maslahatlari (Shorts).
+9. 06. Safarga 4 qadam — oval kartalar.
+10. Savol-javob, yakuniy CTA, footer (manzil, YouTube).
+11. Mobil pastki panel; video lightbox ichida ham "Menga ham shunday safar" CTA.
 
 ## Modal forma
-- Ism, telefon (`+998` avtomatik, maska `XX XXX XX XX`), necha kishi (1 / 2 / 3 / 4+).
-- Yuborilgandan keyin "Rahmat" ekrani va telefon raqamlar.
-- Har bir lead bilan birga yuboriladi: qaysi tugmadan bosilgan, UTM teglar
-  (`utm_source`, `utm_campaign`, ...), `fbclid`, sahifa manzili, vaqt.
-- Pixel hodisalari: Meta `Lead`, Google `generate_lead`, TikTok `SubmitForm` (agar o'rnatilgan bo'lsa).
+Ism, +998 telefon, necha kishi. UTM/fbclid, tugma manbai bilan yuboriladi; Lead pixel hodisalari.
 
-## Leadlar qayerga boradi
-`index.html` ichidagi `CONFIG.LEAD_ENDPOINT` ga POST qilinadi. Tayyor variant —
-`google-apps-script.gs` (Google Sheets jadvaliga yozadi va ixtiyoriy Telegram guruhga xabar yuboradi).
-Bot tokeni brauzerda emas, Google serverida saqlanadi — xavfsiz.
+## Leadlar
+`CONFIG.LEAD_ENDPOINT` → `google-apps-script.gs` (Google Sheets + Telegram).
+Videolar ro'yxati — `CONFIG.VIDEOS` (index.html).
