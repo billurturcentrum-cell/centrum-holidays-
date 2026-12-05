@@ -1,5 +1,7 @@
 # Centrum Holidays — Umra landing page
 
+Sayt: https://billurturcentrum-cell.github.io/centrum-holidays-/
+
 Bitta sahifali lead yig'uvchi landing (`index.html`, build kerak emas — istalgan statik hostingga yuklanadi).
 
 - `CONCEPT.md` — dizayn konsepsiyasi va sahifa tuzilishi
