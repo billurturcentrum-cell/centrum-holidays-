@@ -30,5 +30,5 @@ u modal formani ochadi.
 Ism, +998 telefon, necha kishi. UTM/fbclid, tugma manbai bilan yuboriladi; Lead pixel hodisalari.
 
 ## Leadlar
-`CONFIG.LEAD_ENDPOINT` → `google-apps-script.gs` (Google Sheets + Telegram).
+`CONFIG.LEAD_ENDPOINT` → `google-apps-script.gs` → amoCRM (sdelka + kontakt + izoh), Google Sheets zaxira, Telegram.
 Videolar ro'yxati — `CONFIG.VIDEOS` (index.html).
