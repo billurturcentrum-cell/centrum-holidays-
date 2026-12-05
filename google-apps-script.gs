@@ -1,143 +1,153 @@
 /**
- * Centrum Holidays — Umra landing leadlarini qabul qilish.
- * Sayt formasi → shu skript → amoCRM (sdelka + kontakt + izoh) + Google Sheets (zaxira) + Telegram (ixtiyoriy).
+ * Centrum Holidays — Umra sayti (landing) arizalarini amoCRM ga yuboruvchi server.
  *
- * O'RNATISH
- * 1. Google Sheets da yangi jadval oching → Kengaytmalar → Apps Script. Shu kodni joylashtiring.
- * 2. Loyiha sozlamalari (⚙ Project Settings) → Script Properties ga qo'shing:
- *      AMO_DOMAIN       — masalan: centrumholidays.amocrm.ru   (https:// siz)
- *      AMO_TOKEN        — amoCRM uzoq muddatli tokeni (pastda qanday olinishi yozilgan)
- *      AMO_PIPELINE_ID  — (ixtiyoriy) voronka ID si
- *      AMO_STATUS_ID    — (ixtiyoriy) bosqich ID si
- *      AMO_USER_ID      — (ixtiyoriy) mas'ul menejer ID si
- *      TG_TOKEN, TG_CHAT_ID — (ixtiyoriy) Telegram bot tokeni va guruh ID si
- *    Tokenlar kodga emas, aynan shu yerga yoziladi — ular hech qayerda ko'rinmaydi.
- * 3. Deploy → New deployment → turi: Web app → Execute as: Me, Who has access: Anyone → Deploy.
- *    Ruxsatlarni tasdiqlang. Berilgan URL ni index.html dagi CONFIG.LEAD_ENDPOINT ga qo'yiladi.
- * 4. Tekshirish: muharrirda testLead funksiyasini tanlab ▶ Run bosing — amoCRM da test sdelka paydo bo'lishi kerak.
+ * Brauzer → shu Web app (HTTPS, JSON javob) → amoCRM API v4.
+ * Javob: {"ok":true,"lead_id":123,"duplicate":false}  yoki  {"ok":false,"error":"..."}
+ * Brauzer "Arizangiz qabul qilindi" ni faqat ok:true va lead_id bo'lsa ko'rsatadi.
  *
- * amoCRM TOKENI
- *   amoCRM → Sozlamalar (Настройки) → Integratsiyalar (Интеграции) → "Создать интеграцию" →
- *   "Внешняя интеграция", ruxsatlar: CRM. Saqlang → "Ключи и доступы" yorlig'i →
- *   "Долгосрочный токен" → muddatini tanlab, tokenni yarating va nusxalang.
+ * O'RNATISH (bir marta)
+ * 1. https://script.google.com → New project. Shu faylni to'liq joylashtiring, saqlang.
+ * 2. ⚙ Project Settings → Script Properties → Add script property:
+ *      AMO_TOKEN = amoCRM uzoq muddatli tokeni (Настройки → Интеграции → sizning integratsiyangiz →
+ *                  Ключи и доступы → Долгосрочный токен).
+ *    Token faqat shu yerda turadi: kodda, GitHub'da, chatda emas.
+ * 3. Deploy → New deployment → Select type: Web app.
+ *      Execute as: Me          Who has access: Anyone
+ *    Deploy → ruxsatlarni tasdiqlang → "Web app URL" (…/exec) ni nusxalang.
+ * 4. URL index.html dagi CONFIG.LEAD_ENDPOINT ga qo'yiladi.
  *
- * Kodni o'zgartirgandan keyin: Deploy → Manage deployments → ✏ → Version: New version → Deploy
- * (URL o'zgarmaydi).
+ * Kodni yangilaganda: Deploy → Manage deployments → ✏ → Version: New version → Deploy (URL o'zgarmaydi).
  */
 
-const PROPS = PropertiesService.getScriptProperties();
-const COLUMNS = ['created_at', 'name', 'phone', 'people', 'source',
-  'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
-  'fbclid', 'gclid', 'ttclid', 'page', 'amo'];
+const AMO_DOMAIN = 'billurflytour.amocrm.ru';
+const PIPELINE_ID = 11552634;          // Sotuv
+const STATUS_ID = 0;                   // Umra uchun yangi murojaatlar bosqichi (sozlanadi)
+const SOURCE_LABEL = 'Centrum Holidays | Umra | Sayt';
+const TZ = 'Asia/Tashkent';
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+const CLICK_KEYS = ['fbclid', 'gclid', 'ttclid'];
 
 function doPost(e) {
-  let lead = {};
-  try { lead = JSON.parse((e && e.postData && e.postData.contents) || '{}'); } catch (err) {}
-  if (!lead.name || !/^\+998\d{9}$/.test(lead.phone || '')) return out('bad request');
+  let req;
+  try { req = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
+  catch (err) { return json({ ok: false, error: 'bad_json' }); }
 
-  let amo = '';
-  try { amo = sendToAmo(lead); } catch (err) { amo = 'XATO: ' + err.message; console.error(err); }
-  lead.amo = amo;
+  if (req.website) return json({ ok: false, error: 'rejected' });            // honeypot
+  const v = validate(req);
+  if (v) return json({ ok: false, error: v });
 
-  try { saveToSheet(lead); } catch (err) { console.error(err); }
-  try { sendToTelegram(lead, amo); } catch (err) { console.error(err); }
-  return out('ok');
+  // Takroriy yuborish (ikki marta bosish, qayta urinish) — bir xil request_id → bir xil bitim.
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return json({ ok: false, error: 'busy' });
+  try {
+    const key = 'rid:' + req.request_id;
+    const props = PropertiesService.getScriptProperties();
+    const cache = CacheService.getScriptCache();
+    const seen = cache.get(key) || props.getProperty(key);
+    if (seen) return json({ ok: true, lead_id: Number(seen), duplicate: true });
+
+    const leadId = createLead(req, props.getProperty('AMO_TOKEN'));
+    cache.put(key, String(leadId), 21600);
+    props.setProperty(key, String(leadId));
+    cleanupOldKeys(props);
+    return json({ ok: true, lead_id: leadId, duplicate: false });
+  } catch (err) {
+    console.error('amo_error', String(err && err.message || err).slice(0, 300));   // shaxsiy ma'lumotsiz
+    return json({ ok: false, error: 'crm_error' });
+  } finally {
+    lock.releaseLock();
+  }
 }
 
-function out(text) { return ContentService.createTextOutput(text); }
+function doGet() { return json({ ok: true, service: 'centrum-umra-lead' }); }
 
-/* ---------- amoCRM ---------- */
-function sendToAmo(lead) {
-  const domain = PROPS.getProperty('AMO_DOMAIN');
-  const token = PROPS.getProperty('AMO_TOKEN');
-  if (!domain || !token) return 'amoCRM sozlanmagan';
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
 
-  const base = {
-    name: 'Umra landing — ' + lead.name,
-    _embedded: {
-      tags: [{ name: 'umra-landing' }].concat(lead.utm_source ? [{ name: String(lead.utm_source) }] : []),
-      contacts: [{
-        first_name: lead.name,
-        custom_fields_values: [{ field_code: 'PHONE', values: [{ value: lead.phone, enum_code: 'WORK' }] }]
-      }]
-    }
+function validate(r) {
+  if (!/^[\w-]{16,64}$/.test(r.request_id || '')) return 'bad_request_id';
+  const name = String(r.name || '').trim();
+  if (name.length < 2 || name.length > 60) return 'bad_name';
+  if (!/^\+998\d{9}$/.test(r.phone || '')) return 'bad_phone';
+  if (['1', '2', '3', '4+'].indexOf(String(r.people)) < 0) return 'bad_people';
+  return '';
+}
+
+function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n || 200); }
+
+function createLead(r, token) {
+  if (!token) throw new Error('AMO_TOKEN not set');
+  if (!STATUS_ID) throw new Error('STATUS_ID not set');
+  const name = clean(r.name, 60);
+  const now = Utilities.formatDate(new Date(), TZ, 'dd.MM.yyyy HH:mm');
+
+  // Kontakt: shu telefon bilan mavjud bo'lsa — o'sha kontaktga yangi bitim bog'lanadi
+  // (keyingi mustaqil murojaat yo'qolmaydi, kontakt esa takrorlanmaydi).
+  const contactId = findContactByPhone(r.phone, token);
+  const contact = contactId ? { id: contactId } : {
+    first_name: name,
+    custom_fields_values: [{ field_code: 'PHONE', values: [{ value: r.phone, enum_code: 'WORK' }] }]
   };
-  const pipeline = PROPS.getProperty('AMO_PIPELINE_ID');
-  const status = PROPS.getProperty('AMO_STATUS_ID');
-  const user = PROPS.getProperty('AMO_USER_ID');
-  if (pipeline) base.pipeline_id = Number(pipeline);
-  if (status) base.status_id = Number(status);
-  if (user) base.responsible_user_id = Number(user);
 
-  // amoCRM ning standart UTM maydonlari (agar akkauntda bo'lmasa, UTM siz qayta yuboriladi —
-  // baribir hammasi izohda saqlanadi).
-  const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term']
-    .filter(k => lead[k])
-    .map(k => ({ field_code: k.toUpperCase(), values: [{ value: String(lead[k]) }] }));
+  const lead = {
+    name: SOURCE_LABEL + ' — ' + name,
+    pipeline_id: PIPELINE_ID,
+    status_id: STATUS_ID,
+    _embedded: { tags: [{ name: SOURCE_LABEL }], contacts: [contact] }
+  };
+  const utm = UTM_KEYS.filter(k => r[k]).map(k => ({ field_code: k.toUpperCase(), values: [{ value: clean(r[k], 250) }] }));
+  if (utm.length) lead.custom_fields_values = utm;
 
-  let res = amoCall(domain, token, 'post', '/api/v4/leads/complex',
-    [utm.length ? Object.assign({}, base, { custom_fields_values: utm }) : base]);
-  if (res.code >= 400 && utm.length) res = amoCall(domain, token, 'post', '/api/v4/leads/complex', [base]);
-  if (res.code >= 400) throw new Error('amoCRM ' + res.code + ': ' + res.text.slice(0, 300));
+  let res = amo('post', '/api/v4/leads/complex', [lead], token);
+  if (res.code === 400 && utm.length) {            // UTM maydonlari akkauntda bo'lmasa — UTM izohda qoladi
+    delete lead.custom_fields_values;
+    res = amo('post', '/api/v4/leads/complex', [lead], token);
+  }
+  if (res.code !== 200) throw new Error('complex ' + res.code + ' ' + res.text.slice(0, 200));
+  const leadId = JSON.parse(res.text)[0].id;
+  if (!leadId) throw new Error('no lead id');
 
-  const id = JSON.parse(res.text)[0].id;
-  const note = [
-    'Umra landing arizasi',
-    'Ism: ' + lead.name,
-    'Telefon: ' + lead.phone,
-    'Necha kishi: ' + (lead.people || '—'),
-    'Tugma: ' + (lead.source || '—'),
-    'UTM: ' + ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].map(k => lead[k] || '—').join(' / '),
-    lead.fbclid ? 'fbclid: ' + lead.fbclid : '',
-    'Sahifa: ' + (lead.page || '—')
-  ].filter(Boolean).join('\n');
-  amoCall(domain, token, 'post', '/api/v4/leads/notes',
-    [{ entity_id: id, note_type: 'common', params: { text: note } }]);
-  return 'ok #' + id;
+  const lines = [
+    'Manba: ' + SOURCE_LABEL,
+    'Ism: ' + name,
+    'Telefon: ' + r.phone,
+    'Necha kishi: ' + r.people,
+    'Sana-vaqt: ' + now + ' (Toshkent)',
+    'Tugma: ' + clean(r.source, 40)
+  ];
+  UTM_KEYS.concat(CLICK_KEYS).forEach(k => { if (r[k]) lines.push(k + ': ' + clean(r[k], 250)); });
+  if (r.page) lines.push('Sahifa: ' + clean(r.page, 300));
+  const note = amo('post', '/api/v4/leads/notes',
+    [{ entity_id: leadId, note_type: 'common', params: { text: lines.join('\n') } }], token);
+  if (note.code !== 200) console.error('note_error', note.code);
+  return leadId;
 }
 
-function amoCall(domain, token, method, path, body) {
-  const r = UrlFetchApp.fetch('https://' + domain + path, {
-    method: method,
-    contentType: 'application/json',
-    headers: { Authorization: 'Bearer ' + token },
-    payload: JSON.stringify(body),
-    muteHttpExceptions: true
-  });
+function findContactByPhone(phone, token) {
+  const digits = phone.replace(/\D/g, '');
+  const res = amo('get', '/api/v4/contacts?limit=5&query=' + encodeURIComponent(digits.slice(-9)), null, token);
+  if (res.code !== 200 || !res.text) return null;
+  const list = (JSON.parse(res.text)._embedded || {}).contacts || [];
+  for (const c of list) {
+    for (const f of (c.custom_fields_values || [])) {
+      if (f.field_code !== 'PHONE') continue;
+      for (const v of f.values) if (String(v.value).replace(/\D/g, '').slice(-9) === digits.slice(-9)) return c.id;
+    }
+  }
+  return null;
+}
+
+function amo(method, path, body, token) {
+  const opt = { method: method, headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
+  if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
+  const r = UrlFetchApp.fetch('https://' + AMO_DOMAIN + path, opt);
   return { code: r.getResponseCode(), text: r.getContentText() };
 }
 
-/* ---------- Google Sheets (zaxira nusxa) ---------- */
-function saveToSheet(lead) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  if (!ss) return;
-  const sheet = ss.getSheets()[0];
-  if (sheet.getLastRow() === 0) sheet.appendRow(COLUMNS);
-  sheet.appendRow(COLUMNS.map(k => lead[k] || ''));
-}
-
-/* ---------- Telegram (ixtiyoriy) ---------- */
-function sendToTelegram(lead, amo) {
-  const tg = PROPS.getProperty('TG_TOKEN'), chat = PROPS.getProperty('TG_CHAT_ID');
-  if (!tg || !chat) return;
-  const text = [
-    '🕋 Yangi Umra arizasi',
-    '👤 ' + lead.name,
-    '📞 ' + lead.phone,
-    '👥 Kishi soni: ' + (lead.people || '—'),
-    lead.utm_source ? '📊 ' + lead.utm_source + ' / ' + (lead.utm_campaign || '') : '',
-    '🗂 amoCRM: ' + amo
-  ].filter(Boolean).join('\n');
-  UrlFetchApp.fetch('https://api.telegram.org/bot' + tg + '/sendMessage', {
-    method: 'post', payload: { chat_id: chat, text: text }, muteHttpExceptions: true
-  });
-}
-
-/* ---------- Qo'lda tekshirish ---------- */
-function testLead() {
-  const res = doPost({ postData: { contents: JSON.stringify({
-    name: 'TEST Landing', phone: '+998900000000', people: '2', source: 'test',
-    utm_source: 'test', utm_campaign: 'test', page: 'manual test', created_at: new Date().toISOString()
-  }) } });
-  console.log(res.getContent());
+// request_id kalitlarini 3 kundan ortiq saqlamaymiz.
+function cleanupOldKeys(props) {
+  if (Math.random() > 0.05) return;
+  const all = props.getKeys().filter(k => k.indexOf('rid:') === 0);
+  if (all.length > 300) all.slice(0, all.length - 300).forEach(k => props.deleteProperty(k));
 }

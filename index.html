@@ -29,6 +29,7 @@
   --wrap:1440px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:17px;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
@@ -299,6 +300,12 @@ form .btn{width:100%;height:62px;margin-top:6px}
 form .btn[disabled]{opacity:.7;pointer-events:none}
 .privacy{font-size:13px;color:var(--muted);text-align:center;display:flex;justify-content:center;gap:6px;align-items:center}
 .privacy .ico{width:14px;height:14px}
+.privacy a{text-decoration:underline}
+.form-error{background:#FFF3F3;border:1.5px solid #F5C2C2;border-radius:var(--r-sm);padding:18px 20px;display:grid;gap:6px;font-size:15px}
+.form-error b{color:#C2262B;font-weight:600}
+.fe-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.fe-actions .btn{height:48px;font-size:15px;padding:0 14px;width:auto;margin:0}
+.fe-actions .fe-retry{grid-column:1/-1}
 .hp{position:absolute;left:-9999px}
 .success{display:none;padding:56px 40px 44px;text-align:center;grid-column:1/-1}
 .success .ok{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff}
@@ -765,7 +772,16 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-blue" type="submit"><span class="btn-label">Ariza yuborish</span><span class="spinner"></span></button>
-        <p class="privacy"><svg class="ico"><use href="#i-lock"/></svg>Ma'lumotlaringiz uchinchi shaxslarga berilmaydi</p>
+        <div class="form-error" id="form-error" role="alert" hidden>
+          <b>Ariza yuborilmadi.</b>
+          <span>Internet aloqasini tekshirib, qayta urinib ko'ring yoki bizga qo'ng'iroq qiling.</span>
+          <div class="fe-actions">
+            <button type="submit" class="btn btn-black fe-retry">Qayta urinish</button>
+            <a class="btn btn-line" href="tel:+998774920711">+998 77 492 07 11</a>
+            <a class="btn btn-line" href="tel:+998993088882">+998 99 308 88 82</a>
+          </div>
+        </div>
+        <p class="privacy" id="privacy" hidden><svg class="ico"><use href="#i-lock"/></svg><a target="_blank" rel="noopener">Maxfiylik siyosati</a></p>
       </form>
     </div>
     <div class="success" aria-live="polite">
@@ -784,7 +800,8 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
 /* ================= SOZLAMALAR ================= */
 const CONFIG = {
   // Google Apps Script "Web app" URL (google-apps-script.gs ga qarang).
-  LEAD_ENDPOINT: "",
+  LEAD_ENDPOINT: "",   // Apps Script Web app URL (.../exec) — google-apps-script.gs
+  PRIVACY_URL: "",     // Faqat kompaniya tasdiqlagan maxfiylik siyosati havolasi; bo'sh bo'lsa ko'rsatilmaydi
   // YouTube Shorts (Centrum Holidays rasmiy kanali). id — videoning 11 belgili ID si.
   // Muqova rasmi assets/reels/<id>.webp dan olinadi (bo'lmasa YouTube'dan). Bo'sh ro'yxat — bo'lim yashiriladi.
   VIDEOS: {
@@ -905,38 +922,78 @@ const CONFIG = {
   });
   $('#name').addEventListener('input', () => $('#f-name').classList.remove('err'));
 
+  // Analitikaga hech qachon ism yoki telefon yuborilmaydi.
   function track(ev, data){
     try {
-      if (ev === 'lead') { window.fbq && fbq('track','Lead'); window.gtag && gtag('event','generate_lead', data); window.ttq && ttq.track('SubmitForm'); }
-      else { window.fbq && fbq('trackCustom','OpenLeadForm', data); window.gtag && gtag('event','open_lead_form', data); }
+      if (ev === 'lead') {
+        window.fbq && fbq('track', 'Lead', {}, { eventID: 'lead_' + data.lead_id });
+        window.gtag && gtag('event', 'generate_lead', { source: data.source });
+        window.ttq && ttq.track('SubmitForm', {}, { event_id: 'lead_' + data.lead_id });
+      } else {
+        window.fbq && fbq('trackCustom', 'OpenLeadForm', { source: data.source });
+        window.gtag && gtag('event', 'open_lead_form', { source: data.source });
+      }
     } catch(e) {}
+  }
+
+  if (CONFIG.PRIVACY_URL) { const pv = $('#privacy'); pv.querySelector('a').href = CONFIG.PRIVACY_URL; pv.hidden = false; }
+
+  const errBox = $('#form-error');
+  const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID()
+    : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, '');
+  let requestId = null, requestKey = null, sending = false;
+  const reported = new Set();
+
+  async function sendLead(payload){
+    if (!CONFIG.LEAD_ENDPOINT) throw new Error('endpoint_missing');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+      try {
+        // text/plain — preflight'siz oddiy so'rov; javob o'qiladi (no-cors EMAS).
+        const res = await fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload), signal: ctl.signal, redirect: 'follow' });
+        const data = await res.json();
+        if (data && data.ok === true && Number(data.lead_id) > 0) return Number(data.lead_id);
+        const er = new Error((data && data.error) || 'bad_response'); er.final = true; throw er;
+      } catch (err) {
+        if (err.final || attempt === 1) throw err;   // tarmoq uzilsa — o'sha request_id bilan bir marta qayta
+      } finally { clearTimeout(t); }
+    }
   }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;                                   // ikki marta bosish
     if (form.website.value) return;
-    const name = form.name.value.trim(), digits = phone.value.replace(/\D/g,'');
+    const name = form.name.value.trim(), digits = phone.value.replace(/\D/g, '');
     let ok = true;
     if (name.length < 2) { $('#f-name').classList.add('err'); ok = false; }
     if (digits.length !== 9) { $('#f-phone').classList.add('err'); ok = false; }
     if (!ok) { (name.length < 2 ? $('#name') : phone).focus(); return; }
 
-    const lead = { name, phone:'+998'+digits, people: form.people.value, source, ...attr, page: location.href.split('#')[0], created_at: new Date().toISOString() };
-    const btn = form.querySelector('button[type=submit]');
-    btn.disabled = true; btn.classList.add('loading');
-    try { const q = JSON.parse(localStorage.getItem('ch_leads') || '[]'); q.push(lead); localStorage.setItem('ch_leads', JSON.stringify(q.slice(-50))); } catch(e) {}
+    const people = form.people.value;
+    const key = name + '|' + digits + '|' + people;
+    if (!requestId || key !== requestKey) { requestId = newId(); requestKey = key; }   // shu arizani qayta yuborish — o'sha ID
 
-    if (CONFIG.LEAD_ENDPOINT) {
-      try { await fetch(CONFIG.LEAD_ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(lead) }); }
-      catch(err) { console.warn('Lead yuborilmadi', err); }
-    } else {
-      console.warn('CONFIG.LEAD_ENDPOINT sozlanmagan — lead faqat localStorage ga saqlandi:', lead);
-      await new Promise(r => setTimeout(r, 600));
+    const payload = { request_id: requestId, name, phone: '+998' + digits, people, source, ...attr,
+      page: location.origin + location.pathname, website: form.website.value };
+    const btn = form.querySelector('button[type=submit]:not(.fe-retry)');
+    const all = $$('button[type=submit]', form);
+    sending = true; errBox.hidden = true;
+    all.forEach(b => b.disabled = true); btn.classList.add('loading');
+    try {
+      const leadId = await sendLead(payload);
+      if (!reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source }); }
+      requestId = null; requestKey = null;
+      form.reset(); form.people.value = '1';
+      modal.classList.add('done');
+    } catch (err) {
+      errBox.hidden = false;                               // maydonlar saqlanadi
+      errBox.scrollIntoView({ block: 'nearest' });
+    } finally {
+      sending = false; btn.classList.remove('loading');
+      all.forEach(b => b.disabled = false);
     }
-    track('lead', {source});
-    btn.disabled = false; btn.classList.remove('loading');
-    form.reset(); form.people.value = '1';
-    modal.classList.add('done');
   });
 })();
 </script>
