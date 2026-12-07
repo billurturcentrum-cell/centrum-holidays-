@@ -21,11 +21,17 @@
 
 const AMO_DOMAIN = 'billurflytour.amocrm.ru';
 const PIPELINE_ID = 11552634;          // Sotuv
-const STATUS_ID = 0;                   // Umra uchun yangi murojaatlar bosqichi (sozlanadi)
+const STATUS_ID = 90416478;            // Sotuv → "Yangi murojaat"
+// Bitim maydonlari (amoCRM akkauntidan olingan ID lar)
+const F_BREND = 2357693, E_CENTRUM_UMRA = 4911737;      // Brend → Centrum Holidays Umra
+const F_XIZMAT = 2357695, E_UMRA = 4911747;             // Xizmat turi → Umra
+const F_YONALISH = 2357697, E_SAUDIYA = 4911775;        // Yo'nalish → Saudiya Arabistoni
+const F_LID_MANBASI = 2357691, E_TARGET = 4911727;      // Lid manbasi → Target reklama (faqat reklamadan kelganda)
 const SOURCE_LABEL = 'Centrum Holidays | Umra | Sayt';
 const TZ = 'Asia/Tashkent';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const CLICK_KEYS = ['fbclid', 'gclid', 'ttclid'];
+const TRACK_CODES = { fbclid: 'FBCLID', gclid: 'GCLID' };
 
 function doPost(e) {
   let req;
@@ -90,18 +96,29 @@ function createLead(r, token) {
     custom_fields_values: [{ field_code: 'PHONE', values: [{ value: r.phone, enum_code: 'WORK' }] }]
   };
 
+  const fromAds = !!(r.utm_source || r.fbclid || r.gclid || r.ttclid);
+  const fields = [
+    { field_id: F_BREND, values: [{ enum_id: E_CENTRUM_UMRA }] },
+    { field_id: F_XIZMAT, values: [{ enum_id: E_UMRA }] },
+    { field_id: F_YONALISH, values: [{ enum_id: E_SAUDIYA }] }
+  ];
+  if (fromAds) fields.push({ field_id: F_LID_MANBASI, values: [{ enum_id: E_TARGET }] });
+  const tracking = UTM_KEYS.filter(k => r[k]).map(k => ({ field_code: k.toUpperCase(), values: [{ value: clean(r[k], 250) }] }))
+    .concat(Object.keys(TRACK_CODES).filter(k => r[k]).map(k => ({ field_code: TRACK_CODES[k], values: [{ value: clean(r[k], 250) }] })));
+
+  const tags = [{ name: SOURCE_LABEL }, { name: 'umra' }];
+  if (fromAds) tags.push({ name: 'target' });
   const lead = {
     name: SOURCE_LABEL + ' — ' + name,
     pipeline_id: PIPELINE_ID,
     status_id: STATUS_ID,
-    _embedded: { tags: [{ name: SOURCE_LABEL }], contacts: [contact] }
+    custom_fields_values: fields.concat(tracking),
+    _embedded: { tags: tags, contacts: [contact] }
   };
-  const utm = UTM_KEYS.filter(k => r[k]).map(k => ({ field_code: k.toUpperCase(), values: [{ value: clean(r[k], 250) }] }));
-  if (utm.length) lead.custom_fields_values = utm;
 
   let res = amo('post', '/api/v4/leads/complex', [lead], token);
-  if (res.code === 400 && utm.length) {            // UTM maydonlari akkauntda bo'lmasa — UTM izohda qoladi
-    delete lead.custom_fields_values;
+  if (res.code === 400 && tracking.length) {        // kuzatuv maydoni rad etilsa — ular izohda baribir qoladi
+    lead.custom_fields_values = fields;
     res = amo('post', '/api/v4/leads/complex', [lead], token);
   }
   if (res.code !== 200) throw new Error('complex ' + res.code + ' ' + res.text.slice(0, 200));
