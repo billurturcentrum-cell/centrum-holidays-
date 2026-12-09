@@ -330,6 +330,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
 .spinner{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
 .loading .spinner{display:block}
 .loading .btn-label{display:none}
+.btn-wait{display:none}.loading .btn-wait{display:inline}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* reveal */
@@ -782,7 +783,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
           </div>
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-blue" type="submit"><span class="btn-label">Ariza yuborish</span><span class="spinner"></span></button>
+        <button class="btn btn-blue" type="submit"><span class="btn-label">Ariza yuborish</span><span class="spinner"></span><span class="btn-wait">Yuborilmoqda…</span></button>
         <div class="form-error" id="form-error" role="alert" hidden>
           <b>Ariza yuborilmadi.</b>
           <span>Internet aloqasini tekshirib, qayta urinib ko'ring yoki bizga qo'ng'iroq qiling.</span>
