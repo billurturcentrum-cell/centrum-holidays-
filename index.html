@@ -266,7 +266,8 @@ h2.display{font-size:clamp(40px,5.6vw,86px)}
 .footer .panel{padding:36px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .footer img{height:34px;width:auto}
 .footer .fp{display:flex;gap:10px;flex-wrap:wrap}
-.footer small{color:var(--muted);font-size:14px}
+.footer small{color:var(--muted);font-size:14px;line-height:1.6;max-width:460px}
+.footer small a{color:inherit;text-decoration:underline}
 
 /* mobile bar */
 .mbar{display:none}
@@ -719,7 +720,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
         <a class="pill" href="tel:+998774920711">+998 77 492 07 11</a>
         <a class="pill" href="tel:+998993088882">+998 99 308 88 82</a>
       </div>
-      <small>Toshkent filiali: Yakkasaroy tumani, Nukus ko'chasi 15b<br>© <span id="year">2026</span> Centrum Holidays</small>
+      <small>Eshonguzar filiali: Toshkent viloyati, Zangiota tumani, Qatortol QFY, Obod mahallasi, Markaz shoh ko'chasi, 3-tor ko'chasi, 6-uy<br>"BILLUR FLY TOUR" MChJ · STIR 312219304 · <a href="privacy.html">Maxfiylik siyosati</a><br>© <span id="year">2026</span> Centrum Holidays</small>
       <a class="pill" href="https://www.youtube.com/@CentrumHolidaysUmraMarkazi" target="_blank" rel="noopener"><svg class="ico"><use href="#i-play"/></svg>YouTube</a>
     </div>
   </div>
@@ -793,7 +794,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
             <a class="btn btn-line" href="tel:+998993088882">+998 99 308 88 82</a>
           </div>
         </div>
-        <p class="privacy" id="privacy" hidden><svg class="ico"><use href="#i-lock"/></svg><a target="_blank" rel="noopener">Maxfiylik siyosati</a></p>
+        <p class="privacy" id="privacy" hidden><svg class="ico"><use href="#i-lock"/></svg><span>Ariza yuborib, <a target="_blank" rel="noopener">maxfiylik siyosati</a>ga rozilik bildirasiz</span></p>
       </form>
     </div>
     <div class="success" aria-live="polite">
@@ -813,7 +814,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
 const CONFIG = {
   // Google Apps Script "Web app" URL (google-apps-script.gs ga qarang).
   LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbxZKW2AISEYytzt2SqHeoEVmQMs88MdvAqLtToc5olZLdpfMAPWy32LWCubXmHPsCnLHQ/exec",   // Apps Script Web app URL (.../exec) — google-apps-script.gs
-  PRIVACY_URL: "",     // Faqat kompaniya tasdiqlagan maxfiylik siyosati havolasi; bo'sh bo'lsa ko'rsatilmaydi
+  PRIVACY_URL: "privacy.html",     // Faqat kompaniya tasdiqlagan maxfiylik siyosati havolasi; bo'sh bo'lsa ko'rsatilmaydi
   // YouTube Shorts (Centrum Holidays rasmiy kanali). id — videoning 11 belgili ID si.
   // Muqova rasmi assets/reels/<id>.webp dan olinadi (bo'lmasa YouTube'dan). Bo'sh ro'yxat — bo'lim yashiriladi.
   VIDEOS: {
