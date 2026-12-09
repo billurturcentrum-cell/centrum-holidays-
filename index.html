@@ -332,6 +332,10 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
 .loading .spinner{display:block}
 .loading .btn-label{display:none}
 .btn-wait{display:none}.loading .btn-wait{display:inline}
+.expect{font-size:14px;color:var(--ink);background:#F2F5FF;border-radius:var(--r-sm);padding:12px 16px;margin:0;text-align:center;line-height:1.45}
+.expect b{font-weight:600;white-space:nowrap}
+.rate-msg{font-size:14px;color:#8A5A00;background:#FFF7E6;border-radius:var(--r-sm);padding:12px 16px;margin:0;text-align:center}
+.success .hours{font-size:14px;margin-top:-14px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* reveal */
@@ -772,7 +776,7 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
         <div class="field" id="f-phone">
           <label for="phone">Telefon raqamingiz</label>
           <div class="phone-wrap"><span class="pre">+998</span><input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67"></div>
-          <div class="err-msg">Telefon raqamni to'liq kiriting</div>
+          <div class="err-msg" id="phone-err">Telefon raqamni to'liq kiriting</div>
         </div>
         <div class="field">
           <span class="lbl">Necha kishi boradi?</span>
@@ -785,6 +789,8 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
         </div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-blue" type="submit"><span class="btn-label">Ariza yuborish</span><span class="spinner"></span><span class="btn-wait">Yuborilmoqda…</span></button>
+        <p class="expect">Ariza yuborilgach, menejerimiz 15 daqiqa ichida <b>+998 77 492 07 11</b> raqamidan qo'ng'iroq qiladi. Raqamni saqlab qo'ying.</p>
+        <p class="rate-msg" id="rate-msg" role="status" hidden></p>
         <div class="form-error" id="form-error" role="alert" hidden>
           <b>Ariza yuborilmadi.</b>
           <span>Internet aloqasini tekshirib, qayta urinib ko'ring yoki bizga qo'ng'iroq qiling.</span>
@@ -799,8 +805,9 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
     </div>
     <div class="success" aria-live="polite">
       <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
-      <h3>Rahmat, arizangiz qabul qilindi!</h3>
-      <p>Menejerimiz tez orada siz bilan bog'lanadi. Kutishni istamasangiz, hoziroq qo'ng'iroq qiling:</p>
+      <h3><span id="thanks-name">Rahmat</span>, arizangiz qabul qilindi!</h3>
+      <p>Menejerimiz 15 daqiqa ichida <b>+998 77 492 07 11</b> raqamidan qo'ng'iroq qiladi. Raqamni saqlab qo'ying. Kutishni istamasangiz, hoziroq qo'ng'iroq qiling:</p>
+      <p class="hours" id="work-hours" hidden></p>
       <div class="phones">
         <a class="btn btn-line" href="tel:+998774920711">+998 77 492 07 11</a>
         <a class="btn btn-line" href="tel:+998993088882">+998 99 308 88 82</a>
@@ -814,7 +821,10 @@ form .btn[disabled]{opacity:.7;pointer-events:none}
 const CONFIG = {
   // Google Apps Script "Web app" URL (google-apps-script.gs ga qarang).
   LEAD_ENDPOINT: "https://script.google.com/macros/s/AKfycbxZKW2AISEYytzt2SqHeoEVmQMs88MdvAqLtToc5olZLdpfMAPWy32LWCubXmHPsCnLHQ/exec",   // Apps Script Web app URL (.../exec) — google-apps-script.gs
-  PRIVACY_URL: "privacy.html",     // Faqat kompaniya tasdiqlagan maxfiylik siyosati havolasi; bo'sh bo'lsa ko'rsatilmaydi
+  PRIVACY_URL: "privacy.html",
+  CONSENT_VERSION: "privacy-2026-12-09",   // privacy.html matni o'zgarsa — yangi versiya (CRMga yoziladi)
+  WORK_HOURS: "",      // masalan "Har kuni 09:00–21:00"; bo'sh bo'lsa "Rahmat" oynasida ko'rsatilmaydi
+  RATE_LIMIT_SEC: 60,  // bir brauzerdan muvaffaqiyatli arizalar orasidagi minimal vaqt     // Faqat kompaniya tasdiqlagan maxfiylik siyosati havolasi; bo'sh bo'lsa ko'rsatilmaydi
   // YouTube Shorts (Centrum Holidays rasmiy kanali). id — videoning 11 belgili ID si.
   // Muqova rasmi assets/reels/<id>.webp dan olinadi (bo'lmasa YouTube'dan). Bo'sh ro'yxat — bo'lim yashiriladi.
   VIDEOS: {
@@ -912,7 +922,8 @@ const CONFIG = {
   let source = 'unknown', lastFocus = null;
   function openModal(src){
     source = src || 'unknown'; lastFocus = document.activeElement;
-    modal.classList.remove('done'); modal.classList.add('open'); modal.setAttribute('aria-hidden','false');
+    modal.classList.toggle('done', shownDone && waitLeft() > 0); modal.classList.add('open');
+    if (!shownDone && waitLeft() > 0) showRate(); modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
     setTimeout(() => $('#name').focus({preventScroll:true}), 300);
     track('open', {source});
@@ -981,7 +992,35 @@ const CONFIG = {
 
   if (CONFIG.PRIVACY_URL) { const pv = $('#privacy'); pv.querySelector('a').href = CONFIG.PRIVACY_URL; pv.hidden = false; }
 
-  const errBox = $('#form-error');
+  const errBox = $('#form-error'), rateMsg = $('#rate-msg');
+  if (CONFIG.WORK_HOURS) { const wh = $('#work-hours'); wh.textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; wh.hidden = false; }
+
+  // Telefon: +998 dan keyin 9 raqam; operator kodi 0 bilan boshlanmaydi.
+  function phoneError(d){
+    if (!d.length) return "Telefon raqamingizni kiriting";
+    if (d.length !== 9) return "Raqam to'liq emas: +998 dan keyin 9 ta raqam kerak (masalan, 90 123 45 67)";
+    if (d[0] === '0') return "Raqam noto'g'ri: operator kodi 0 bilan boshlanmaydi";
+    return '';
+  }
+
+  // Oddiy rate limit: bir brauzerdan RATE_LIMIT_SEC ichida bitta muvaffaqiyatli ariza.
+  // Brauzerda faqat vaqt belgisi saqlanadi (ism/telefon EMAS).
+  const RL_KEY = 'ch_lead_ts';
+  let lastOk = 0, shownDone = false, rlTimer = null;
+  try { lastOk = Number(localStorage.getItem(RL_KEY)) || 0; } catch(e) {}
+  const waitLeft = () => Math.max(0, Math.ceil(((lastOk + CONFIG.RATE_LIMIT_SEC * 1000) - Date.now()) / 1000));
+  function showRate(){
+    rateMsg.textContent = "Arizangiz hozirgina yuborildi. Yana ariza qoldirish uchun " + waitLeft() + " soniya kuting.";
+    rateMsg.hidden = false; lockForm();
+  }
+  function lockForm(){
+    const all = $$('button[type=submit]', form);
+    const left = waitLeft();
+    all.forEach(b => b.disabled = left > 0);
+    clearTimeout(rlTimer);
+    if (left > 0) rlTimer = setTimeout(() => { rateMsg.hidden = true; lockForm(); }, left * 1000 + 50);
+  }
+  lockForm();
   const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID()
     : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, '');
   let requestId = null, requestKey = null, sending = false;
@@ -1007,11 +1046,16 @@ const CONFIG = {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (sending) return;                                   // ikki marta bosish
-    if (form.website.value) return;
+    if (form.website.value) return;                        // honeypot: bot
+    const left = waitLeft();
+    if (left > 0) {                                        // rate limit
+      showRate(); return;
+    }
     const name = form.name.value.trim(), digits = phone.value.replace(/\D/g, '');
+    const pErr = phoneError(digits);
     let ok = true;
     if (name.length < 2) { $('#f-name').classList.add('err'); ok = false; }
-    if (digits.length !== 9) { $('#f-phone').classList.add('err'); ok = false; }
+    if (pErr) { $('#phone-err').textContent = pErr; $('#f-phone').classList.add('err'); ok = false; }
     if (!ok) { (name.length < 2 ? $('#name') : phone).focus(); return; }
 
     const people = form.people.value;
@@ -1020,7 +1064,8 @@ const CONFIG = {
 
     const payload = { request_id: requestId, name, phone: '+998' + digits, people, source, ...attr,
       page: location.origin + location.pathname, website: form.website.value,
-      ...metaIds(), event_source_url: location.href, user_agent: navigator.userAgent };
+      ...metaIds(), event_source_url: location.href, user_agent: navigator.userAgent,
+      consent_version: CONFIG.PRIVACY_URL ? CONFIG.CONSENT_VERSION : '' };
     const btn = form.querySelector('button[type=submit]:not(.fe-retry)');
     const all = $$('button[type=submit]', form);
     sending = true; errBox.hidden = true;
@@ -1029,6 +1074,9 @@ const CONFIG = {
       const leadId = await sendLead(payload);
       if (!reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source }); }
       requestId = null; requestKey = null;
+      $('#thanks-name').textContent = 'Rahmat, ' + name.split(/\s+/)[0];
+      lastOk = Date.now(); shownDone = true;
+      try { localStorage.setItem(RL_KEY, String(lastOk)); } catch(e) {}
       form.reset(); form.people.value = '1';
       modal.classList.add('done');
     } catch (err) {
@@ -1037,6 +1085,7 @@ const CONFIG = {
     } finally {
       sending = false; btn.classList.remove('loading');
       all.forEach(b => b.disabled = false);
+      lockForm();                                          // muvaffaqiyatdan keyin 60 s davomida qayta yuborilmaydi
     }
   });
 })();

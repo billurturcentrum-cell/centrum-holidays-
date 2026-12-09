@@ -23,6 +23,9 @@
  *    Sinovdan keyin META_TEST_EVENT_CODE ni O'CHIRING (aks holda eventlar faqat Test events'ga tushadi).
  *    Token bo'lmasa yoki CAPI xato bersa — lid baribir saqlanadi va ok:true qaytadi.
  *
+ * 6. Mijozga avtomatik SMS (hozircha O'CHIQ): notifyLead_ — CLAUDE.md dagi yo'riqnomaga qarang.
+ *      Script Properties: SMS_PROVIDER, SMS_TOKEN. Bo'lmasa — jim o'tib ketadi.
+ *
  * Kodni yangilaganda: Deploy → Manage deployments → ✏ → Version: New version → Deploy (URL o'zgarmaydi).
  */
 
@@ -70,6 +73,7 @@ function doPost(e) {
     // Bitim saqlangandan KEYIN: CRM izohi va Meta CAPI Lead parallel yuboriladi (tezroq).
     // Ularning xatosi javobga ta'sir qilmaydi.
     afterLead(created.note, metaLeadRequest(req, leadId, props));
+    notifyLead_({ id: leadId, name: clean(req.name, 60), phone: req.phone }, props);
     return json({ ok: true, lead_id: leadId, duplicate: false });
   } catch (err) {
     console.error('amo_error', String(err && err.message || err).slice(0, 300));   // shaxsiy ma'lumotsiz
@@ -139,7 +143,11 @@ function createLead(r, token) {
   const leadId = JSON.parse(res.text)[0].id;
   if (!leadId) throw new Error('no lead id');
 
+  // Isbot: menejer mijozga "bugun 20:14 da saytda shu ism va raqam bilan ariza qoldirgansiz" deya oladi.
+  const consent = /^[\w.-]{1,40}$/.test(r.consent_version || '') ? r.consent_version : '';
+  const fullUrl = /^https:\/\//.test(r.event_source_url || '') ? clean(r.event_source_url, 500) : '';
   const lines = [
+    'ISBOT: ' + now + ' (Toshkent) da saytda shu ism va raqam bilan ariza qoldirilgan.',
     'Manba: ' + SOURCE_LABEL,
     'Ism: ' + name,
     'Telefon: ' + r.phone,
@@ -149,6 +157,9 @@ function createLead(r, token) {
   ];
   UTM_KEYS.concat(CLICK_KEYS).forEach(k => { if (r[k]) lines.push(k + ': ' + clean(r[k], 250)); });
   if (r.page) lines.push('Sahifa: ' + clean(r.page, 300));
+  if (fullUrl) lines.push("To'liq URL: " + fullUrl);
+  lines.push('Rozilik: ' + (consent ? 'ha — maxfiylik siyosati, versiya ' + consent : "ko'rsatilmagan"));
+  lines.push('Qurilma: ' + deviceType(r.user_agent));
   const note = amoRequest('post', '/api/v4/leads/notes',
     [{ entity_id: leadId, note_type: 'common', params: { text: lines.join('\n') } }], token);
   return { id: leadId, note: note };
@@ -205,6 +216,39 @@ function metaLeadRequest(r, leadId, props) {
   } catch (err) {
     console.error('capi_exception', String(err && err.message || err).slice(0, 200));
     return null;
+  }
+}
+
+// User agent'dan qisqa qurilma turi (to'liq UA saqlanmaydi).
+function deviceType(ua) {
+  ua = String(ua || '');
+  if (!ua) return "noma'lum";
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android'
+    : /Windows/.test(ua) ? 'Windows' : /Mac OS X|Macintosh/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'boshqa';
+  const br = /Instagram/.test(ua) ? 'Instagram' : /FBAN|FBAV|FB_IAB/.test(ua) ? 'Facebook' : /Telegram/.test(ua) ? 'Telegram'
+    : /YaBrowser/.test(ua) ? 'Yandex' : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera'
+    : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'boshqa';
+  const kind = /iPhone|Android.*Mobile|Mobile/.test(ua) ? 'Mobil' : /iPad|Android/.test(ua) ? 'Planshet' : 'Kompyuter';
+  return kind + ' (' + os + ', ' + br + ')';
+}
+
+// Mijozga avtomatik xabar — integratsiya nuqtasi. Provayder hali ulanmagan (CLAUDE.md → "SMS").
+// Lid allaqachon saqlangan; bu funksiya hech qachon xato tashlamaydi va javobni to'xtatmaydi.
+function notifyLead_(lead, props) {
+  try {
+    const provider = String(props.getProperty('SMS_PROVIDER') || '').toLowerCase();
+    const token = props.getProperty('SMS_TOKEN');
+    if (!provider || !token) return;                                  // sozlanmagan — jim o'tamiz
+    const first = String(lead.name || '').trim().split(/\s+/)[0] || 'mijoz';
+    const text = 'Assalomu alaykum, ' + first + '. Siz Centrum Holidays saytida umra bo\'yicha ariza qoldirdingiz. ' +
+      'Menejerimiz tez orada qo\'ng\'iroq qiladi.';
+    switch (provider) {
+      // case 'eskiz': return sendEskiz_(lead.phone, text, token, props);   // Eskiz hisobi tayyor bo'lgach qo'shiladi
+      default:
+        console.error('sms_provider_not_supported', provider.slice(0, 20));
+    }
+  } catch (err) {
+    console.error('sms_exception', String(err && err.message || err).slice(0, 200));
   }
 }
 
