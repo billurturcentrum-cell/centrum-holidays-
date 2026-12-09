@@ -1035,7 +1035,7 @@ const CONFIG = {
         const res = await fetch(CONFIG.LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload), signal: ctl.signal, redirect: 'follow' });
         const data = await res.json();
-        if (data && data.ok === true && Number(data.lead_id) > 0) return Number(data.lead_id);
+        if (data && data.ok === true && Number(data.lead_id) > 0) return { id: Number(data.lead_id), duplicate: data.duplicate === true };
         const er = new Error((data && data.error) || 'bad_response'); er.final = true; throw er;
       } catch (err) {
         if (err.final || attempt === 1) throw err;   // tarmoq uzilsa — o'sha request_id bilan bir marta qayta
@@ -1071,8 +1071,9 @@ const CONFIG = {
     sending = true; errBox.hidden = true;
     all.forEach(b => b.disabled = true); btn.classList.add('loading');
     try {
-      const leadId = await sendLead(payload);
-      if (!reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source }); }
+      const res = await sendLead(payload), leadId = res.id;
+      // Takroriy ariza (shu raqamdan 30 daqiqa ichida) — Lead qayta yuborilmaydi; eventID formati o'zgarmagan.
+      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source }); }
       requestId = null; requestKey = null;
       $('#thanks-name').textContent = 'Rahmat, ' + name.split(/\s+/)[0];
       lastOk = Date.now(); shownDone = true;
