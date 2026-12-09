@@ -26,6 +26,11 @@ Static one-page site on GitHub Pages (branch `main`, root). No build step, no li
   page + full URL, `Rozilik` with `CONFIG.CONSENT_VERSION`, UTM (incl. utm_campaign/utm_content), fbclid and a short
   device type. Bump `CONSENT_VERSION` whenever `privacy.html` text changes. Existing CRM fields are reused; any new
   CRM field needs the owner's approval first.
+- Same phone within 30 min (`PHONE_WINDOW_SEC`, owner-approved 09.12.2026): no new deal. The repeat is added to the
+  existing deal as a note starting `TAKRORIY ARIZA`, the response is `{ok:true, lead_id:<existing>, duplicate:true}`,
+  and neither CAPI nor SMS is sent again. The browser fires `Lead` only when `duplicate` is not true.
+  The window lives in Apps Script CacheService keyed by a SHA-256 hash of the phone (no clear phone stored).
+  After 30 min the same phone opens a new deal (later independent inquiries are not lost).
 
 ## Decisions
 - **No OTP (SMS code) on the form for now.** It adds a step and an SMS cost per lead and needs an SMS provider

@@ -44,6 +44,7 @@ const CLICK_KEYS = ['fbclid', 'gclid', 'ttclid'];
 const TRACK_CODES = { fbclid: 'FBCLID', gclid: 'GCLID' };
 const META_PIXEL_ID = '1211019641494005';   // Centrum Holidays Umra dataset (maxfiy emas)
 const META_API = 'v26.0';
+const PHONE_WINDOW_SEC = 1800;   // bir telefondan 30 daqiqa ichida — yangi bitim emas, mavjudiga izoh
 
 function doPost(e) {
   let req;
@@ -65,10 +66,29 @@ function doPost(e) {
     if (seen) return json({ ok: true, lead_id: Number(seen), duplicate: true });
 
     const token = props.getProperty('AMO_TOKEN');
+
+    // Bir telefondan 30 daqiqa ichida qayta ariza: yangi bitim ochilmaydi, mavjudiga izoh qo'shiladi.
+    // Keshda telefonning xeshi turadi (ochiq raqam emas). CAPI va SMS qayta yuborilmaydi.
+    const phoneKey = 'ph:' + sha256(req.phone.replace(/\D/g, '')).slice(0, 40);
+    const recent = Number(cache.get(phoneKey)) || 0;
+    if (recent > 0) {
+      const now = Utilities.formatDate(new Date(), TZ, 'dd.MM.yyyy HH:mm');
+      const text = ['TAKRORIY ARIZA (30 daqiqa ichida shu raqamdan — yangi bitim ochilmadi)']
+        .concat(noteLines(req, now)).join('\n');
+      const res = amo('post', '/api/v4/leads/notes', [{ entity_id: recent, note_type: 'common', params: { text: text } }], token);
+      if (res.code === 200) {
+        cache.put(key, String(recent), 21600);
+        props.setProperty(key, String(recent));
+        return json({ ok: true, lead_id: recent, duplicate: true });
+      }
+      console.error('repeat_note_error', res.code);   // izoh yozilmasa — odatdagidek yangi bitim ochamiz
+    }
+
     const created = createLead(req, token);
     const leadId = created.id;
     cache.put(key, String(leadId), 21600);
     props.setProperty(key, String(leadId));
+    cache.put(phoneKey, String(leadId), PHONE_WINDOW_SEC);
     cleanupOldKeys(props);
     // Bitim saqlangandan KEYIN: CRM izohi va Meta CAPI Lead parallel yuboriladi (tezroq).
     // Ularning xatosi javobga ta'sir qilmaydi.
@@ -143,13 +163,19 @@ function createLead(r, token) {
   const leadId = JSON.parse(res.text)[0].id;
   if (!leadId) throw new Error('no lead id');
 
-  // Isbot: menejer mijozga "bugun 20:14 da saytda shu ism va raqam bilan ariza qoldirgansiz" deya oladi.
+  const note = amoRequest('post', '/api/v4/leads/notes',
+    [{ entity_id: leadId, note_type: 'common', params: { text: noteLines(r, now).join('\n') } }], token);
+  return { id: leadId, note: note };
+}
+
+// Isbot: menejer mijozga "bugun 20:14 da saytda shu ism va raqam bilan ariza qoldirgansiz" deya oladi.
+function noteLines(r, now) {
   const consent = /^[\w.-]{1,40}$/.test(r.consent_version || '') ? r.consent_version : '';
   const fullUrl = /^https:\/\//.test(r.event_source_url || '') ? clean(r.event_source_url, 500) : '';
   const lines = [
     'ISBOT: ' + now + ' (Toshkent) da saytda shu ism va raqam bilan ariza qoldirilgan.',
     'Manba: ' + SOURCE_LABEL,
-    'Ism: ' + name,
+    'Ism: ' + clean(r.name, 60),
     'Telefon: ' + r.phone,
     'Necha kishi: ' + r.people,
     'Sana-vaqt: ' + now + ' (Toshkent)',
@@ -160,9 +186,7 @@ function createLead(r, token) {
   if (fullUrl) lines.push("To'liq URL: " + fullUrl);
   lines.push('Rozilik: ' + (consent ? 'ha — maxfiylik siyosati, versiya ' + consent : "ko'rsatilmagan"));
   lines.push('Qurilma: ' + deviceType(r.user_agent));
-  const note = amoRequest('post', '/api/v4/leads/notes',
-    [{ entity_id: leadId, note_type: 'common', params: { text: lines.join('\n') } }], token);
-  return { id: leadId, note: note };
+  return lines;
 }
 
 // Izoh va CAPI bir vaqtda. fetchAll yiqilsa — izoh alohida qayta yuboriladi.
