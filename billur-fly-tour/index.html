@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aviachipta — tez, arzon, ishonchli | Billur Fly Tour</title>
+<meta name="description" content="Istalgan davlatga aviachipta: yo'nalish va sanani tanlang, menejerimiz eng qulay variantlarni topib qo'ng'iroq qiladi. Billur Fly Tour.">
+<meta name="theme-color" content="#0E7C86">
+<meta property="og:title" content="Billur Fly Tour — aviachipta: tez, arzon, ishonchli">
+<meta property="og:description" content="Yo'nalish va sanani tanlang — menejerimiz variantlarni topib qo'ng'iroq qiladi.">
+<meta property="og:image" content="assets/img/wing-clouds.webp">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/wing-clouds.webp">
+<!-- Meta Pixel CONFIG.PIXEL_ID to'ldirilganda skript oxirida yuklanadi (Billur datasetining ID si hali berilmagan). -->
+<style>
+:root{
+  --brand:#0E7C86; --brand-d:#0A636B; --brand-l:#E3F3F4;
+  --accent:#FF6B1A;
+  --ink:#0B0B0C; --muted:#7D7F86; --muted-2:#A6A8AE;
+  --bg:#ECECEC; --panel:#F6F6F6; --white:#fff; --line:#DCDCDC;
+  --r:40px; --r-md:28px; --r-sm:20px; --gap:12px; --wrap:1440px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gap)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.panel{background:var(--white);border-radius:var(--r);position:relative;overflow:hidden}
+.panel.gray{background:var(--panel)}
+.panel.dark{background:var(--ink);color:#fff}
+.panel.brand{background:var(--brand);color:#fff}
+.photo{position:relative;overflow:hidden;border-radius:var(--r)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.display{font-weight:400;letter-spacing:-.045em;line-height:.95}
+h1.display{font-size:clamp(44px,6.2vw,96px)}
+h2.display{font-size:clamp(38px,5.2vw,78px)}
+.h3{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.lead{font-size:clamp(17px,1.3vw,20px);color:var(--muted);line-height:1.5}
+.num{font-weight:300;font-size:clamp(56px,7vw,110px);letter-spacing:-.06em;line-height:.8;color:var(--brand)}
+.muted{color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;font-weight:500;font-size:16px;white-space:nowrap}
+.pill.soft{border:0;background:var(--panel)}
+.pill.glass{border:1.5px solid rgba(255,255,255,.75);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:58px;padding:0 30px;border-radius:999px;font-weight:500;font-size:17px;transition:transform .15s,background .2s,color .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-black{background:var(--ink);color:#fff}.btn-black:hover{background:#26262a}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:var(--brand-d)}
+.btn-white{background:#fff;color:var(--ink)}
+.btn-line{border:1.5px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
+.btn .ico{width:20px;height:20px}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;padding:var(--gap) 0 0;pointer-events:none}
+.header .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 14px 0 26px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
+.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;font-size:22px;letter-spacing:-.03em}
+.logo .lm{width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center}
+.logo .lm .ico{width:20px;height:20px;stroke-width:1.8}
+.nav{display:flex;gap:30px;font-weight:500;font-size:16px}
+.nav a{color:var(--muted)}.nav a:hover{color:var(--ink)}
+.header .right{display:flex;gap:8px;align-items:center}
+.header .btn{height:48px;padding:0 22px;font-size:16px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--gap);margin-top:var(--gap)}
+.hero-l{padding:48px 48px 40px;display:flex;flex-direction:column;gap:30px}
+.tagline{display:flex;align-items:center;gap:10px;font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,107,26,0)}100%{box-shadow:0 0 0 0 rgba(255,107,26,0)}}
+.hero-l h1 span{color:var(--brand)}
+.hero-r{min-height:560px}
+.hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 60%,rgba(0,0,0,.5));pointer-events:none}
+.hero-r .tags{position:absolute;top:24px;left:24px;right:24px;display:flex;gap:8px;flex-wrap:wrap;z-index:2}
+.hero-r .cap{position:absolute;left:28px;right:28px;bottom:28px;z-index:2;color:#fff}
+.hero-r .cap b{display:block;font-weight:500;font-size:clamp(28px,3vw,44px);letter-spacing:-.04em;line-height:1}
+.hero-r .cap span{opacity:.85;font-size:16px}
+
+/* search card */
+.search{background:var(--panel);border-radius:var(--r-md);padding:14px;display:grid;gap:10px}
+.trip{display:inline-grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:999px;padding:4px;width:100%;max-width:340px}
+.trip input{position:absolute;opacity:0;pointer-events:none}
+.trip label{height:42px;border-radius:999px;display:grid;place-items:center;font-weight:500;font-size:15px;cursor:pointer;transition:.15s}
+.trip input:checked + label{background:var(--ink);color:#fff}
+.trip input:focus-visible + label{outline:3px solid rgba(14,124,134,.4)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2.route{grid-template-columns:1fr 44px 1fr;align-items:end;gap:6px}
+.sf{display:block;background:#fff;border:1.5px solid transparent;border-radius:22px;padding:9px 18px 8px;transition:border-color .2s;min-width:0;position:relative}
+.sf:focus-within{border-color:var(--ink)}
+.sf small{display:block;color:var(--muted);font-size:12.5px;font-weight:500;line-height:1.2}
+.sf input,.sf .val{width:100%;border:0;outline:0;background:none;font:inherit;font-weight:500;font-size:18px;color:var(--ink);padding:2px 0 0;min-width:0;text-align:left}
+.sf input::placeholder{color:var(--muted-2);font-weight:400}
+.sf input[type=date]{min-height:28px}
+.sf.err{border-color:#E5484D;background:#FFF5F5}
+.sf.off{opacity:.45;pointer-events:none}
+.swap{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:6px}
+.swap:hover{background:var(--brand-l)}
+.swap .ico{width:18px;height:18px}
+.flex{display:flex;align-items:center;gap:10px;padding:2px 8px;font-size:15px;font-weight:500;cursor:pointer;user-select:none}
+.flex input{width:20px;height:20px;accent-color:var(--brand)}
+.pax{position:relative}
+.pax button.sf{width:100%;text-align:left;cursor:pointer}
+.pax-pop{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.18);padding:10px 16px}
+.pax-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pax-row:last-of-type{border-bottom:0}
+.pax-row b{font-weight:500;display:block;line-height:1.2}
+.pax-row small{color:var(--muted);font-size:13px}
+.step{display:flex;align-items:center;gap:12px}
+.step button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:22px;line-height:1}
+.step button:disabled{opacity:.35;cursor:not-allowed}
+.step output{min-width:20px;text-align:center;font-weight:600;font-size:18px}
+.pax-done{width:100%;margin-top:6px;height:46px;font-size:16px}
+.s-err{color:#E5484D;font-size:14px;padding:0 10px;min-height:0}
+.search .btn{width:100%;height:62px;font-size:18px}
+.s-note{font-size:13px;color:var(--muted);text-align:center;padding:0 6px}
+
+/* sections */
+.sec{margin-top:var(--gap)}
+.sec-head{padding:72px 48px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+.sec-head .lead{max-width:460px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.step-card{padding:36px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.step-card b{font-weight:500;font-size:26px;letter-spacing:-.03em;display:block;margin-bottom:8px;line-height:1.1}
+.step-card p{color:var(--muted)}
+.step-card.photo-c{padding:0;min-height:360px}
+.step-card.photo-c::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.6))}
+.step-card.photo-c .over{position:absolute;left:30px;right:30px;bottom:28px;z-index:2;color:#fff}
+.step-card.photo-c .over b{font-size:26px}
+
+.dests{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.dest{min-height:420px;color:#fff;cursor:pointer;text-align:left;display:block;width:100%;transition:transform .25s}
+.dest:hover{transform:translateY(-4px)}
+.dest::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),transparent 30%,transparent 50%,rgba(0,0,0,.72))}
+.dest img{position:absolute;inset:0}
+.dest .top{position:absolute;top:20px;left:20px;right:20px;z-index:2;display:flex;justify-content:space-between;gap:8px}
+.dest .btm{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.dest .btm b{display:block;font-weight:400;font-size:clamp(30px,2.6vw,42px);letter-spacing:-.04em;line-height:1}
+.dest .btm span{font-size:15px;opacity:.85;display:inline-flex;align-items:center;gap:6px;margin-top:8px}
+.dest .btm .ico{width:16px;height:16px}
+.dest.wide{grid-column:span 2}
+.more{padding:36px 40px;margin-top:var(--gap)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{height:46px;padding:0 20px;border-radius:999px;background:var(--panel);font-weight:500;font-size:16px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:var(--brand);color:#fff}
+
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.why .panel{padding:32px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.why .ico{width:34px;height:34px;color:var(--brand);stroke-width:1.4}
+.why b{font-weight:500;font-size:24px;letter-spacing:-.03em;display:block;line-height:1.1;margin-bottom:6px}
+.why p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--gap)}
+.fact{background:#fff;border-radius:999px;padding:22px 32px;min-height:100px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.fact span{color:var(--muted);font-size:15px;line-height:1.25;max-width:150px}
+.fact b{font-weight:500;font-size:clamp(28px,2.4vw,40px);letter-spacing:-.04em;white-space:nowrap}
+
+.reels{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.reel{flex:0 0 240px;aspect-ratio:9/16;border-radius:var(--r-md);overflow:hidden;position:relative;scroll-snap-align:start;cursor:pointer;color:#fff;background:#222}
+.reel img{width:100%;height:100%;object-fit:cover}
+.reel .who{position:absolute;left:16px;right:16px;bottom:14px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.vbox{position:fixed;inset:0;z-index:110;display:grid;place-items:center;background:rgba(10,10,12,.8);visibility:hidden;opacity:0;transition:.25s}
+.vbox.open{visibility:visible;opacity:1}
+.vbox-frame{width:min(420px,92vw);aspect-ratio:9/16;max-height:90dvh;background:#000;border-radius:24px;overflow:hidden}
+.vbox-frame iframe{width:100%;height:100%;border:0}
+.vbox .modal-close{position:absolute;top:18px;right:18px;background:#fff}
+
+.faq{padding:12px 40px 28px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:500;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.02em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{transition:transform .25s;color:var(--brand)}
+.faq details[open] summary .ico{transform:rotate(45deg)}
+.faq details p{padding:0 40px 26px 0;color:var(--muted);max-width:760px}
+
+.final{padding:64px 48px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center}
+.final p{opacity:.85;max-width:460px;margin-top:14px}
+.final .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.contacts{display:flex;gap:10px;flex-wrap:wrap}
+
+.footer{margin:var(--gap) 0 0;padding:0 0 calc(var(--gap) + env(safe-area-inset-bottom))}
+.footer .panel{padding:36px 48px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.footer small{color:var(--muted);font-size:14px;line-height:1.6;max-width:520px;display:block}
+.footer small a{text-decoration:underline}
+.footer .fp{display:flex;gap:10px;flex-wrap:wrap}
+.photo-note{font-size:13px;color:var(--muted-2);padding:14px 8px 0;text-align:right}
+
+/* mobile bar */
+.mbar{display:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.modal.open{visibility:visible;opacity:1}
+.modal-bg{position:absolute;inset:0;background:rgba(10,10,12,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.modal-box{position:relative;width:100%;max-width:520px;max-height:calc(100dvh - 40px);overflow:auto;background:#fff;border-radius:var(--r);transform:translateY(18px) scale(.985);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.modal.open .modal-box{transform:none}
+.modal-close{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--panel);z-index:3}
+.modal-close:hover{background:var(--line)}
+.modal-close .ico{width:18px;height:18px}
+.modal-main{padding:40px 36px 32px}
+.modal-main h3{font-weight:500;font-size:32px;letter-spacing:-.035em;line-height:1.05;padding-right:44px}
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.summary span{background:var(--brand-l);color:var(--brand-d);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:500;font-size:15px;margin-bottom:8px}
+.input{width:100%;height:60px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);padding:0 24px;font:inherit;font-size:18px;color:var(--ink);outline:none;transition:border-color .2s,background .2s}
+.input::placeholder{color:var(--muted-2)}
+.input:focus{border-color:var(--ink);background:#fff}
+.phone-wrap{position:relative}
+.phone-wrap .pre{position:absolute;left:24px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:500}
+.phone-wrap .input{padding-left:78px}
+.field.err .input{border-color:#E5484D;background:#FFF5F5}
+.err-msg{display:none;color:#E5484D;font-size:13px;margin:6px 0 0 20px}
+.field.err .err-msg{display:block}
+.hp{position:absolute;left:-9999px}
+.expect{font-size:14px;background:var(--brand-l);border-radius:var(--r-sm);padding:12px 16px;margin:14px 0 0;text-align:center;line-height:1.45}
+.rate-msg{font-size:14px;color:#8A5A00;background:#FFF7E6;border-radius:var(--r-sm);padding:12px 16px;margin:12px 0 0;text-align:center}
+.privacy{font-size:13px;color:var(--muted);text-align:center;display:flex;justify-content:center;gap:6px;align-items:center;margin-top:12px}
+.privacy .ico{width:14px;height:14px}.privacy a{text-decoration:underline}
+.form-error{background:#FFF3F3;border:1.5px solid #F5C2C2;border-radius:var(--r-sm);padding:18px 20px;display:grid;gap:6px;font-size:15px;margin-top:12px}
+.form-error b{color:#C2262B;font-weight:600}
+.fe-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fe-actions .btn{height:48px;padding:0 20px;font-size:15px}
+.spinner{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite;display:none}
+.btn-wait{display:none}
+.loading .spinner{display:block}.loading .btn-label{display:none}.loading .btn-wait{display:inline}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success{display:none;padding:52px 36px 40px;text-align:center}
+.success .ok{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff}
+.success .ok .ico{width:38px;height:38px;stroke-width:2.2}
+.success h3{font-weight:500;font-size:32px;letter-spacing:-.035em}
+.success p{color:var(--muted);margin:10px auto 22px;max-width:420px}
+.success .contacts{justify-content:center}
+.modal.done .modal-main{display:none}.modal.done .success{display:block}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nav{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-r{min-height:380px;order:2}
+  .dests{grid-template-columns:repeat(2,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .sec-head{grid-template-columns:1fr;gap:20px;padding:48px 32px 32px}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  :root{--r:28px;--r-md:24px}
+  .header .bar{height:60px;padding:0 10px 0 16px}
+  .logo{font-size:19px}.logo .lm{width:32px;height:32px}
+  .header .btn{height:42px;padding:0 16px;font-size:15px}
+  #hdr-phone{display:none}
+  .hero-l{padding:28px 18px 18px;gap:22px}
+  .hero-r{min-height:300px}
+  .steps,.why{grid-template-columns:1fr}
+  .step-card{min-height:0;padding:28px 24px;gap:22px}
+  .step-card.photo-c{min-height:280px}
+  .dest{min-height:300px}
+  .dest.wide{grid-column:span 2}
+  .more{padding:28px 22px}
+  .sec-head{padding:36px 22px 24px}
+  .faq{padding:6px 22px 18px}
+  .final{grid-template-columns:1fr;padding:40px 24px}
+  .final .acts{justify-content:flex-start}
+  .footer .panel{padding:28px 24px;flex-direction:column;align-items:flex-start}
+  .row2{grid-template-columns:1fr}
+  .row2.route{grid-template-columns:1fr 44px 1fr}
+  .row2.dates{grid-template-columns:1fr 1fr}
+  .reel{flex-basis:190px}
+  .modal{padding:0;align-items:end}
+  .modal-box{max-width:none;border-radius:28px 28px 0 0;max-height:94dvh;transform:translateY(100%)}
+  .modal-main{padding:30px 20px calc(24px + env(safe-area-inset-bottom))}
+  .modal-main h3{font-size:27px}
+  .success{padding:44px 20px calc(30px + env(safe-area-inset-bottom))}
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;gap:8px;transform:translateY(160%);transition:transform .3s}
+  .mbar.show{transform:none}
+  .mbar .btn{flex:1;height:56px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+  .mbar .btn.call{flex:0 0 56px;padding:0}
+  body{padding-bottom:78px}
+}
+@media (max-width:460px){
+  .row2.route{grid-template-columns:1fr;gap:6px}
+  .swap{margin:-14px auto -14px;z-index:2;position:relative;width:40px;height:40px}
+  .row2.dates{grid-template-columns:1fr}
+  .dests{grid-template-columns:1fr}.dest.wide{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+    <symbol id="i-tg" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2 2 6 3-4 5 3z"/></symbol>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo" href="#top" aria-label="Billur Fly Tour"><span class="lm"><svg class="ico"><use href="#i-plane"/></svg></span>Billur Fly Tour</a>
+      <nav class="nav">
+        <a href="#how">Qanday ishlaydi</a>
+        <a href="#destinations">Yo'nalishlar</a>
+        <a href="#why">Nega biz</a>
+        <a href="#faq">Savollar</a>
+      </nav>
+      <div class="right">
+        <a class="btn btn-line" id="hdr-phone" hidden href="#"><svg class="ico"><use href="#i-phone"/></svg><span></span></a>
+        <a class="btn btn-black" href="#search" data-go>Chipta topish</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="panel hero-l">
+      <div class="tagline"><span class="dot"></span>Aviachipta · istalgan davlatga</div>
+      <h1 class="display">Aviachipta: <span>tez, arzon, ishonchli</span></h1>
+      <form class="search" id="search" novalidate autocomplete="off">
+        <div class="trip" role="radiogroup" aria-label="Parvoz turi">
+          <input type="radio" name="trip" id="t-return" value="return" checked><label for="t-return">Borish–qaytish</label>
+          <input type="radio" name="trip" id="t-one" value="oneway"><label for="t-one">Bir tomonga</label>
+        </div>
+        <div class="row2 route">
+          <label class="sf" id="sf-from"><small>Qayerdan</small><input id="from" name="from" type="text" list="dl-from" value="Toshkent" maxlength="60" placeholder="Shahar" autocomplete="off"></label>
+          <button type="button" class="swap" id="swap" aria-label="Almashtirish"><svg class="ico"><use href="#i-swap"/></svg></button>
+          <label class="sf" id="sf-to"><small>Qayerga</small><input id="to" name="to" type="text" list="dl-to" maxlength="60" placeholder="Shahar yoki davlat" autocomplete="off"></label>
+        </div>
+        <div class="row2 dates">
+          <label class="sf" id="sf-dep"><small>Ketish sanasi</small><input id="depart" name="depart" type="date"></label>
+          <label class="sf" id="sf-back"><small>Qaytish <span style="font-weight:400">(ixtiyoriy)</span></small><input id="back" name="back" type="date"></label>
+        </div>
+        <label class="flex"><input type="checkbox" id="flexible"> Sana aniq emas — variantlarni ko'rib chiqaman</label>
+        <div class="pax" id="pax">
+          <button type="button" class="sf" id="pax-btn" aria-expanded="false" aria-controls="pax-pop"><small>Yo'lovchilar</small><span class="val" id="pax-val">1 katta</span></button>
+          <div class="pax-pop" id="pax-pop" hidden>
+            <div class="pax-row"><div><b>Kattalar</b><small>12 yosh va katta</small></div><div class="step"><button type="button" data-p="adults" data-d="-1" aria-label="Kamaytirish">−</button><output id="o-adults">1</output><button type="button" data-p="adults" data-d="1" aria-label="Ko'paytirish">+</button></div></div>
+            <div class="pax-row"><div><b>Bolalar</b><small>2–11 yosh</small></div><div class="step"><button type="button" data-p="children" data-d="-1" aria-label="Kamaytirish">−</button><output id="o-children">0</output><button type="button" data-p="children" data-d="1" aria-label="Ko'paytirish">+</button></div></div>
+            <div class="pax-row"><div><b>Chaqaloqlar</b><small>2 yoshgacha, alohida o'rinsiz</small></div><div class="step"><button type="button" data-p="infants" data-d="-1" aria-label="Kamaytirish">−</button><output id="o-infants">0</output><button type="button" data-p="infants" data-d="1" aria-label="Ko'paytirish">+</button></div></div>
+            <button type="button" class="btn btn-black pax-done" id="pax-done">Tayyor</button>
+          </div>
+        </div>
+        <p class="s-err" id="s-err" role="alert" hidden></p>
+        <button class="btn btn-brand" type="submit"><svg class="ico"><use href="#i-search"/></svg>Chipta narxini bilish</button>
+        <p class="s-note">Keyingi qadamda faqat ism va telefon so'raymiz. Ariza qoldirish bepul.</p>
+      </form>
+      <datalist id="dl-from"><option value="Toshkent"><option value="Samarqand"><option value="Buxoro"><option value="Andijon"><option value="Namangan"><option value="Farg'ona"><option value="Qarshi"><option value="Urganch"><option value="Nukus"><option value="Termiz"><option value="Navoiy"></datalist>
+      <datalist id="dl-to"><option value="Istanbul"><option value="Antalya"><option value="Dubay"><option value="Bali"><option value="Bangkok"><option value="Phuket"><option value="Kuala-Lumpur"><option value="Seul"><option value="Maldiv orollari"><option value="Boku"><option value="Tbilisi"><option value="Moskva"><option value="Sankt-Peterburg"><option value="Sharm-el-Sheyx"><option value="Hurgada"><option value="Dehli"><option value="Goa"><option value="Pekin"><option value="Tokio"><option value="Singapur"><option value="Kolombo"><option value="Kair"><option value="Parij"><option value="Rim"><option value="London"><option value="Nyu-York"></datalist>
+    </div>
+    <div class="photo hero-r">
+      <img src="assets/img/wing-clouds.webp" alt="Samolyot qanoti bulutlar ustida" fetchpriority="high">
+      <div class="tags"><span class="pill glass">Butun dunyo bo'ylab</span><span class="pill glass">Toshkentdan va viloyatlardan</span></div>
+      <div class="cap"><b>Yo'nalishni yozing — qolganini biz topamiz</b></div>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="panel"><div class="sec-head">
+      <h2 class="display">Qanday<br>ishlaydi</h2>
+      <p class="lead">Uzun anketa yo'q: yo'nalish, sana va yo'lovchilar soni, so'ng ism va telefon.</p>
+    </div></div>
+    <div class="steps" style="margin-top:var(--gap)">
+      <div class="panel gray step-card reveal"><span class="num">1</span><div><b>Yo'nalishni tanlang</b><p>Qayerdan, qayerga va ketish sanasini kiriting. Sana aniq bo'lmasa, shuni belgilang.</p></div></div>
+      <div class="panel gray step-card reveal"><span class="num">2</span><div><b>Ism va telefon</b><p>Yana ikkita maydon — ro'yxatdan o'tish ham, to'lov ham talab qilinmaydi.</p></div></div>
+      <div class="photo step-card photo-c reveal"><img src="assets/img/window-airport.webp" alt="Samolyot oynasidan aeroport ko'rinishi" loading="lazy"><div class="over"><span class="num" style="color:#fff">3</span><b style="margin-top:14px">Menejer qo'ng'iroq qiladi</b></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="destinations">
+    <div class="panel"><div class="sec-head">
+      <h2 class="display">Qayerga<br>uchamiz?</h2>
+      <p class="lead">O'zbekistondan borish mumkin bo'lgan istalgan yo'nalish. Tanlang — qidiruvga o'zi qo'yiladi.</p>
+    </div></div>
+    <div class="dests" style="margin-top:var(--gap)">
+      <button class="photo dest wide reveal" data-to="Bali"><img src="assets/img/bali-gate.webp" alt="Bali, Indoneziya" loading="lazy"><div class="top"><span class="pill glass">Indoneziya</span></div><div class="btm"><b>Bali</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-to="Dubay"><img src="assets/img/dubai.webp" alt="Dubay, BAA" loading="lazy"><div class="top"><span class="pill glass">BAA</span></div><div class="btm"><b>Dubay</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-to="Istanbul"><img src="assets/img/istanbul.webp" alt="Istanbul, Turkiya" loading="lazy"><div class="top"><span class="pill glass">Turkiya</span></div><div class="btm"><b>Istanbul</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-to="Bangkok"><img src="assets/img/bangkok.webp" alt="Bangkok, Tailand" loading="lazy"><div class="top"><span class="pill glass">Tailand</span></div><div class="btm"><b>Bangkok</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-to="Kuala-Lumpur"><img src="assets/img/kuala-lumpur.webp" alt="Kuala-Lumpur, Malayziya" loading="lazy"><div class="top"><span class="pill glass">Malayziya</span></div><div class="btm"><b>Kuala-Lumpur</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-to="Maldiv orollari"><img src="assets/img/maldives.webp" alt="Maldiv orollari" loading="lazy"><div class="top"><span class="pill glass">Maldiv</span></div><div class="btm"><b>Maldiv orollari</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-to="Seul"><img src="assets/img/seoul.webp" alt="Seul, Janubiy Koreya" loading="lazy"><div class="top"><span class="pill glass">Janubiy Koreya</span></div><div class="btm"><b>Seul</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-to="Antalya"><img src="assets/img/antalya.webp" alt="Turkiya sohili, Antalya" loading="lazy"><div class="top"><span class="pill glass">Turkiya</span></div><div class="btm"><b>Antalya</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+    </div>
+    <p class="photo-note">Rasmlar: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener" style="text-decoration:underline">Pexels</a></p>
+    <div class="panel more reveal">
+      <b class="h3">Boshqa yo'nalishlar</b>
+      <div class="chips">
+        <button class="chip" data-to="Boku">Boku · Ozarbayjon</button><button class="chip" data-to="Tbilisi">Tbilisi · Gruziya</button><button class="chip" data-to="Moskva">Moskva · Rossiya</button><button class="chip" data-to="Sankt-Peterburg">Sankt-Peterburg</button>
+        <button class="chip" data-to="Sharm-el-Sheyx">Sharm-el-Sheyx</button><button class="chip" data-to="Hurgada">Hurgada</button><button class="chip" data-to="Dehli">Dehli · Hindiston</button><button class="chip" data-to="Goa">Goa</button>
+        <button class="chip" data-to="Pekin">Pekin · Xitoy</button><button class="chip" data-to="Tokio">Tokio · Yaponiya</button><button class="chip" data-to="Singapur">Singapur</button><button class="chip" data-to="Phuket">Phuket</button>
+        <button class="chip" data-to="Kolombo">Shri-Lanka</button><button class="chip" data-to="Kair">Kair · Misr</button><button class="chip" data-to="Parij">Parij</button><button class="chip" data-to="Rim">Rim</button><button class="chip" data-to="London">London</button><button class="chip" data-to="Nyu-York">Nyu-York</button>
+      </div>
+      <p class="lead" style="margin-top:20px">Ro'yxatda yo'qmi? Qidiruvga istalgan shahar yoki davlatni yozing.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="why">
+    <div class="panel"><div class="sec-head">
+      <h2 class="display">Nega<br>bizdan</h2>
+      <p class="lead">Ariza jarayoni sizning vaqtingizni tejash uchun qurilgan.</p>
+    </div></div>
+    <div class="why" style="margin-top:var(--gap)">
+      <div class="panel reveal"><svg class="ico"><use href="#i-bolt"/></svg><div><b>1 daqiqada ariza</b><p>Yo'nalish, sana, ism va telefon — shuncha. Ortiqcha savollar yo'q.</p></div></div>
+      <div class="panel reveal"><svg class="ico"><use href="#i-gift"/></svg><div><b>Ariza bepul</b><p>Ariza qoldirish hech narsaga majbur qilmaydi va oldindan to'lov talab qilinmaydi.</p></div></div>
+      <div class="panel reveal"><svg class="ico"><use href="#i-phone"/></svg><div><b>Menejer o'zi bog'lanadi</b><p>Siz kutasiz — menejerimiz variantlar bilan telefon orqali bog'lanadi.</p></div></div>
+    </div>
+    <div class="facts" id="facts" hidden></div>
+  </section>
+
+  <section class="sec" id="videos" hidden>
+    <div class="panel"><div class="sec-head"><h2 class="display">Mijozlar<br>fikri</h2><p class="lead">Haqiqiy mijozlarimiz haqida.</p></div><div style="padding:0 var(--gap) 28px"><div class="reels" id="reels"></div></div></div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="panel"><div class="sec-head">
+      <h2 class="display">Ko'p<br>so'raladigan</h2>
+      <p class="lead">Savolingiz bo'lsa, menejerimiz qo'ng'iroqda to'liq javob beradi.</p>
+    </div>
+    <div class="faq" id="faq-list"></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="panel brand final">
+      <div><h2 class="display" style="font-size:clamp(38px,5vw,72px)">Chipta kerakmi?</h2><p>Yo'nalish va sanani yozing — menejerimiz variantlarni topib, sizga qo'ng'iroq qiladi.</p></div>
+      <div class="acts"><a class="btn btn-white" href="#search" data-go>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><div class="panel gray">
+    <div>
+      <a class="logo" href="#top"><span class="lm"><svg class="ico"><use href="#i-plane"/></svg></span>Billur Fly Tour</a>
+      <small style="margin-top:14px"><span id="legal"></span><span id="addr"></span><span id="hours"></span><a id="privacy-link" href="privacy.html">Maxfiylik siyosati</a> · <span id="year"></span></small>
+    </div>
+    <div class="fp" id="foot-contacts"></div>
+  </div></div>
+</footer>
+
+<div class="mbar" id="mbar"><a class="btn btn-brand" href="#search" data-go>Chipta narxini bilish</a><a class="btn btn-black call" id="mbar-call" hidden href="#" aria-label="Qo'ng'iroq"><svg class="ico"><use href="#i-phone"/></svg></a></div>
+
+<div class="vbox" id="vbox" aria-hidden="true"><button class="modal-close" data-vclose aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button><div class="vbox-frame" id="vframe"></div></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button>
+    <div class="modal-main">
+      <h3 id="modal-title">Deyarli tayyor!</h3>
+      <div class="summary" id="summary"></div>
+      <form id="lead-form" novalidate>
+        <div class="field" id="f-name"><label for="name">Ismingiz</label>
+          <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Ismingizni yozing" maxlength="60">
+          <div class="err-msg">Iltimos, ismingizni kiriting</div></div>
+        <div class="field" id="f-phone"><label for="phone">Telefon raqamingiz</label>
+          <div class="phone-wrap"><span class="pre">+998</span><input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67"></div>
+          <div class="err-msg" id="phone-err">Telefon raqamni to'liq kiriting</div></div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-brand" type="submit" style="width:100%"><span class="btn-label">Narxni bilish</span><span class="spinner"></span><span class="btn-wait">Yuborilmoqda…</span></button>
+        <p class="expect" id="expect">Ariza yuborilgach, menejerimiz variantlar bilan sizga qo'ng'iroq qiladi. Telefoningiz yoningizda bo'lsin.</p>
+        <p class="rate-msg" id="rate-msg" role="status" hidden></p>
+        <div class="form-error" id="form-error" role="alert" hidden>
+          <b>Ariza yuborilmadi.</b>
+          <span>Internet aloqasini tekshirib, qayta urinib ko'ring.</span>
+          <div class="fe-actions"><button type="submit" class="btn btn-black fe-retry">Qayta urinish</button><span class="contacts" id="fe-contacts"></span></div>
+        </div>
+        <p class="privacy" id="privacy" hidden><svg class="ico"><use href="#i-lock"/></svg><span>Ariza yuborib, <a target="_blank" rel="noopener">maxfiylik siyosati</a>ga rozilik bildirasiz</span></p>
+      </form>
+    </div>
+    <div class="success" aria-live="polite">
+      <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
+      <h3><span id="thanks-name">Rahmat</span>, arizangiz qabul qilindi!</h3>
+      <p>Menejerimiz tez orada sizga qo'ng'iroq qiladi. Telefoningiz yoningizda bo'lsin.</p>
+      <p class="hours" id="work-hours" hidden></p>
+      <div class="contacts" id="ok-contacts"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= SOZLAMALAR ================= */
+const CONFIG = {
+  // Google Apps Script Web app URL (.../exec) — google-apps-script.gs. Bo'sh bo'lsa forma xato ko'rsatadi.
+  LEAD_ENDPOINT: "",
+  PIXEL_ID: "",                 // Billur Meta pixel/dataset ID (hali berilmagan). Bo'sh bo'lsa pixel yuklanmaydi.
+  PRIVACY_URL: "privacy.html",
+  CONSENT_VERSION: "privacy-billur-2026-12-09",   // privacy.html matni o'zgarsa — yangi versiya (CRMga yoziladi)
+  RATE_LIMIT_SEC: 60,           // bir brauzerdan muvaffaqiyatli arizalar orasidagi minimal vaqt
+  PHONES: [],                   // masalan ["+998 90 123 45 67"] — egasi bergach to'ldiriladi
+  TELEGRAM: "",                 // masalan "https://t.me/username"
+  WORK_HOURS: "",               // masalan "Har kuni 09:00–21:00"
+  ADDRESS: "Toshkent viloyati, Zangiota tumani, Qatortol QFY, Obod mahallasi, Markaz shoh ko'chasi, 3-tor ko'chasi, 6-uy",
+  MAP_URL: "",                  // Google Maps havolasi
+  LEGAL: "\"BILLUR FLY TOUR\" MChJ · STIR 312219304",
+  FACTS: [],                    // tasdiqlangan raqamlar, masalan [{n:"5 yil", t:"bozorda"}] — bo'sh bo'lsa bo'lim yashiriladi
+  VIDEOS: [],                   // [{id:"YouTubeID", title:"..."}] — haqiqiy mijoz videolari; bo'sh bo'lsa bo'lim yashiriladi
+  FAQ: [
+    { q:"Ariza qoldirsam, nima bo'ladi?", a:"Menejerimiz ko'rsatgan telefon raqamingizga qo'ng'iroq qilib, yo'nalishingiz bo'yicha variantlarni aytadi va savollaringizga javob beradi." },
+    { q:"Ariza uchun to'lov kerakmi?", a:"Yo'q. Ariza qoldirish bepul va hech narsaga majbur qilmaydi." },
+    { q:"Sanani aniq bilmasam-chi?", a:"Muammo emas: «Sana aniq emas» belgisini qo'ying yoki taxminiy ketish sanasini kiriting — menejer qo'ng'iroqda moslashtiradi." },
+    { q:"Bolalar va chaqaloqlar bilan uchsam bo'ladimi?", a:"Ha. Yo'lovchilar bo'limida kattalar, bolalar (2–11 yosh) va chaqaloqlar (2 yoshgacha) sonini belgilang. Shartlar aviakompaniyaga qarab farq qilishi mumkin — menejer aniqlab beradi." },
+    { q:"Ro'yxatda yo'q shaharga ham chipta topasizlarmi?", a:"Qidiruvga istalgan shahar yoki davlatni yozing. Ariza qabul qilinadi, menejer imkoniyatni tekshirib aytadi." }
+  ]
+};
+/* ============================================== */
+
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ---- Meta Pixel (faqat ID berilganda) ---- */
+  if (CONFIG.PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+    s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.PIXEL_ID); fbq('track', 'PageView');
+  }
+
+  /* ---- Kontaktlar (sozlanganlarigina ko'rsatiladi) ---- */
+  const tel = p => 'tel:' + p.replace(/[^\d+]/g, '');
+  const contactBtns = cls => CONFIG.PHONES.map(p => `<a class="btn ${cls}" href="${tel(p)}"><svg class="ico"><use href="#i-phone"/></svg>${esc(p)}</a>`).join('')
+    + (CONFIG.TELEGRAM ? `<a class="btn ${cls}" href="${esc(CONFIG.TELEGRAM)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>` : '');
+  if (CONFIG.PHONES[0]) {
+    const h = $('#hdr-phone'); h.href = tel(CONFIG.PHONES[0]); h.querySelector('span').textContent = CONFIG.PHONES[0]; h.hidden = false;
+    const m = $('#mbar-call'); m.href = tel(CONFIG.PHONES[0]); m.hidden = false;
+  }
+  $('#foot-contacts').innerHTML = contactBtns('btn-line');
+  $('#fe-contacts').innerHTML = contactBtns('btn-line');
+  $('#ok-contacts').innerHTML = contactBtns('btn-line');
+  if (CONFIG.LEGAL) $('#legal').innerHTML = esc(CONFIG.LEGAL) + '<br>';
+  if (CONFIG.ADDRESS) $('#addr').innerHTML = esc(CONFIG.ADDRESS) + (CONFIG.MAP_URL ? ` · <a href="${esc(CONFIG.MAP_URL)}" target="_blank" rel="noopener">Xaritada</a>` : '') + '<br>';
+  if (CONFIG.WORK_HOURS) { $('#hours').textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; $('#hours').after(document.createElement('br')); const wh = $('#work-hours'); wh.textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; wh.hidden = false; }
+  if (CONFIG.PRIVACY_URL) $('#privacy-link').href = CONFIG.PRIVACY_URL; else $('#privacy-link').hidden = true;
+
+  /* ---- Bo'limlar: faktlar, videolar, FAQ ---- */
+  if (CONFIG.FACTS.length) { const f = $('#facts'); f.innerHTML = CONFIG.FACTS.map(x => `<div class="fact"><span>${esc(x.t)}</span><b>${esc(x.n)}</b></div>`).join(''); f.hidden = false; }
+  $('#faq-list').innerHTML = CONFIG.FAQ.map(x => `<details><summary>${esc(x.q)}<svg class="ico"><use href="#i-plus"/></svg></summary><p>${esc(x.a)}</p></details>`).join('');
+  $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
+  const vbox = $('#vbox'), vframe = $('#vframe');
+  if (CONFIG.VIDEOS.length) {
+    $('#videos').hidden = false;
+    $('#reels').innerHTML = CONFIG.VIDEOS.map(v => `<div class="reel" data-id="${esc(v.id)}" role="button" tabindex="0" aria-label="${esc(v.title)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><div class="who">${esc(v.title)}</div></div>`).join('');
+    $$('.reel').forEach(el => el.addEventListener('click', () => {
+      vframe.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${el.dataset.id}?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`;
+      vbox.classList.add('open'); vbox.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+    }));
+  }
+  const closeVideo = () => { vbox.classList.remove('open'); vbox.setAttribute('aria-hidden','true'); vframe.innerHTML = ''; document.body.style.overflow = ''; };
+  $$('[data-vclose]').forEach(b => b.addEventListener('click', closeVideo));
+
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12, rootMargin:'0px 0px -40px 0px'}) : null;
+  $$('.reveal').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+
+  /* ---- UTM / attribution ---- */
+  const params = new URLSearchParams(location.search);
+  const KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid'];
+  let attr = {};
+  try { attr = JSON.parse(sessionStorage.getItem('bf_attr') || '{}'); } catch(e) {}
+  KEYS.forEach(k => { if (params.get(k)) attr[k] = params.get(k); });
+  try { sessionStorage.setItem('bf_attr', JSON.stringify(attr)); } catch(e) {}
+
+  /* ---- Analitika: ism va telefon hech qachon yuborilmaydi ---- */
+  function track(ev, data){
+    try {
+      if (ev === 'lead') {
+        window.fbq && fbq('track', 'Lead', {}, { eventID: 'lead_' + data.lead_id });
+        window.gtag && gtag('event', 'generate_lead', { source: data.source });
+      } else {
+        window.fbq && fbq('trackCustom', 'OpenLeadForm', { source: data.source });
+        window.gtag && gtag('event', 'open_lead_form', { source: data.source });
+      }
+    } catch(e) {}
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) try { window.fbq && fbq('track', 'Contact'); } catch(_) {}
+  });
+  const dsec = $('#destinations');
+  if (dsec && 'IntersectionObserver' in window) {
+    const vo = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) {
+      vo.disconnect();
+      try { window.fbq && fbq('track', 'ViewContent', { content_name: 'Aviachipta yo\'nalishlari', content_category: 'aviachipta' }); } catch(_) {}
+    } }, { threshold: .3 });
+    vo.observe(dsec);
+  }
+  const cookie = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
+  const metaIds = () => { const fbp = cookie('_fbp'); let fbc = cookie('_fbc'); if (!fbc && attr.fbclid) fbc = 'fb.1.' + Date.now() + '.' + attr.fbclid; return { fbp, fbc }; };
+
+  /* ---- Qidiruv kartasi ---- */
+  const sForm = $('#search'), fromI = $('#from'), toI = $('#to'), depI = $('#depart'), backI = $('#back'), flexI = $('#flexible');
+  const pax = { adults: 1, children: 0, infants: 0 };
+  const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  const today = iso(new Date());
+  depI.min = today; backI.min = today;
+  const isReturn = () => sForm.trip.value === 'return';
+  function syncTrip(){
+    const r = isReturn();
+    $('#sf-back').classList.toggle('off', !r || flexI.checked);
+    if (!r) backI.value = '';
+    $('#sf-back').hidden = !r;
+    $('.row2.dates').style.gridTemplateColumns = r ? '' : '1fr';
+  }
+  function syncFlex(){
+    const f = flexI.checked;
+    $('#sf-dep').classList.toggle('off', f); $('#sf-back').classList.toggle('off', f || !isReturn());
+    if (f) { depI.value = ''; backI.value = ''; $('#sf-dep').classList.remove('err'); }
+  }
+  $$('input[name=trip]', sForm).forEach(r => r.addEventListener('change', syncTrip));
+  flexI.addEventListener('change', syncFlex);
+  depI.addEventListener('change', () => { backI.min = depI.value || today; if (backI.value && backI.value < backI.min) backI.value = ''; $('#sf-dep').classList.remove('err'); hideErr(); });
+  [fromI, toI].forEach(i => i.addEventListener('input', () => { i.closest('.sf').classList.remove('err'); hideErr(); }));
+  $('#swap').addEventListener('click', () => { const t = fromI.value; fromI.value = toI.value; toI.value = t; });
+  syncTrip();
+
+  // yo'lovchilar
+  const paxPop = $('#pax-pop'), paxBtn = $('#pax-btn');
+  const paxText = () => {
+    const t = [pax.adults + ' katta'];
+    if (pax.children) t.push(pax.children + ' bola');
+    if (pax.infants) t.push(pax.infants + ' chaqaloq');
+    return t.join(', ');
+  };
+  function paxRender(){
+    ['adults','children','infants'].forEach(k => $('#o-' + k).textContent = pax[k]);
+    const total = pax.adults + pax.children + pax.infants;
+    $$('[data-p]', paxPop).forEach(b => {
+      const k = b.dataset.p, d = Number(b.dataset.d);
+      b.disabled = d < 0 ? (k === 'adults' ? pax.adults <= 1 : pax[k] <= 0 || (k === 'adults' && pax.infants >= pax.adults))
+                         : (total >= 9 || (k === 'infants' && pax.infants >= pax.adults));
+      if (d < 0 && k === 'adults' && pax.adults <= pax.infants) b.disabled = true;   // chaqaloqlar kattalardan ko'p bo'lmasin
+    });
+    $('#pax-val').textContent = paxText();
+  }
+  paxPop.addEventListener('click', e => {
+    const b = e.target.closest('[data-p]'); if (!b || b.disabled) return;
+    pax[b.dataset.p] += Number(b.dataset.d); paxRender();
+  });
+  const paxOpen = o => { paxPop.hidden = !o; paxBtn.setAttribute('aria-expanded', String(o)); };
+  paxBtn.addEventListener('click', () => paxOpen(paxPop.hidden));
+  $('#pax-done').addEventListener('click', () => paxOpen(false));
+  document.addEventListener('click', e => { if (!paxPop.hidden && !e.target.closest('#pax')) paxOpen(false); });
+  paxRender();
+
+  // yo'nalish tugmalari
+  function goSearch(to){
+    if (to) { toI.value = to; $('#sf-to').classList.remove('err'); hideErr(); }
+    $('#search').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => (to ? depI : toI).focus({ preventScroll: true }), 500);
+  }
+  $$('[data-to]').forEach(b => b.addEventListener('click', () => goSearch(b.dataset.to)));
+  $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goSearch(); }));
+  // mobil panel: qidiruv kartasi ko'rinmaganda chiqadi
+  if ('IntersectionObserver' in window) {
+    const mb = $('#mbar');
+    new IntersectionObserver(es => mb.classList.toggle('show', !es[0].isIntersecting)).observe($('#search'));
+  }
+
+  const sErr = $('#s-err');
+  const hideErr = () => { sErr.hidden = true; };
+  function validateSearch(){
+    const from = fromI.value.trim(), to = toI.value.trim();
+    let bad = null;
+    if (from.length < 2) { $('#sf-from').classList.add('err'); bad = bad || ["Qayerdan uchishingizni yozing", fromI]; }
+    if (to.length < 2) { $('#sf-to').classList.add('err'); bad = bad || ["Qayerga uchishingizni yozing", toI]; }
+    if (!flexI.checked) {
+      if (!depI.value) { $('#sf-dep').classList.add('err'); bad = bad || ["Ketish sanasini tanlang yoki «Sana aniq emas» belgisini qo'ying", depI]; }
+      else if (depI.value < today) { $('#sf-dep').classList.add('err'); bad = bad || ["Ketish sanasi o'tib ketgan", depI]; }
+      if (isReturn() && backI.value && depI.value && backI.value < depI.value) { $('#sf-back').classList.remove('off'); bad = bad || ["Qaytish sanasi ketishdan oldin bo'lmasligi kerak", backI]; }
+    }
+    if (bad) { sErr.textContent = bad[0]; sErr.hidden = false; bad[1].focus({ preventScroll: false }); return null; }
+    return { from, to, trip: isReturn() ? 'return' : 'oneway', depart: flexI.checked ? '' : depI.value, back: (isReturn() && !flexI.checked) ? backI.value : '',
+             flexible: flexI.checked, adults: pax.adults, children: pax.children, infants: pax.infants };
+  }
+
+  /* ---- Modal (ism + telefon) ---- */
+  const modal = $('#modal'), form = $('#lead-form'), phone = $('#phone');
+  let trip = null, lastFocus = null, warmed = false;
+  const fmtD = s => s.split('-').reverse().join('.');
+  function summaryChips(t){
+    const c = [esc(t.from) + ' → ' + esc(t.to), t.trip === 'return' ? 'Borish–qaytish' : 'Bir tomonga'];
+    c.push(t.flexible ? 'Sana aniq emas' : fmtD(t.depart) + (t.back ? ' – ' + fmtD(t.back) : ''));
+    c.push(paxText());
+    return c.map(x => `<span>${x}</span>`).join('');
+  }
+  function warmUp(){ if (warmed || !CONFIG.LEAD_ENDPOINT) return; warmed = true; try { fetch(CONFIG.LEAD_ENDPOINT, { method:'GET', cache:'no-store' }).catch(() => {}); } catch(e) {} }
+  function openModal(){
+    lastFocus = document.activeElement;
+    $('#summary').innerHTML = summaryChips(trip);
+    modal.classList.toggle('done', shownDone && waitLeft() > 0); modal.classList.add('open');
+    if (!shownDone && waitLeft() > 0) showRate();
+    modal.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+    setTimeout(() => $('#name').focus({ preventScroll: true }), 300);
+    track('open', { source: 'search' }); warmUp();
+  }
+  function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
+  $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (modal.classList.contains('open')) closeModal(); else if (vbox.classList.contains('open')) closeVideo(); else paxOpen(false); });
+  sForm.addEventListener('submit', e => { e.preventDefault(); const t = validateSearch(); if (!t) return; trip = t; paxOpen(false); openModal(); });
+
+  phone.addEventListener('input', () => {
+    let d = phone.value.replace(/\D/g,''); if (d.startsWith('998') && d.length > 9) d = d.slice(3); d = d.slice(0,9);
+    phone.value = [d.slice(0,2), d.slice(2,5), d.slice(5,7), d.slice(7,9)].filter(Boolean).join(' ');
+    $('#f-phone').classList.remove('err');
+  });
+  $('#name').addEventListener('input', () => $('#f-name').classList.remove('err'));
+  if (CONFIG.PRIVACY_URL) { const pv = $('#privacy'); pv.querySelector('a').href = CONFIG.PRIVACY_URL; pv.hidden = false; }
+
+  function phoneError(d){
+    if (!d.length) return "Telefon raqamingizni kiriting";
+    if (d.length !== 9) return "Raqam to'liq emas: +998 dan keyin 9 ta raqam kerak (masalan, 90 123 45 67)";
+    if (d[0] === '0') return "Raqam noto'g'ri: operator kodi 0 bilan boshlanmaydi";
+    return '';
+  }
+
+  // Rate limit: bir brauzerdan RATE_LIMIT_SEC ichida bitta muvaffaqiyatli ariza. Faqat vaqt belgisi saqlanadi (ism/telefon EMAS).
+  const errBox = $('#form-error'), rateMsg = $('#rate-msg'), RL_KEY = 'bf_lead_ts';
+  let lastOk = 0, shownDone = false, rlTimer = null;
+  try { lastOk = Number(localStorage.getItem(RL_KEY)) || 0; } catch(e) {}
+  const waitLeft = () => Math.max(0, Math.ceil(((lastOk + CONFIG.RATE_LIMIT_SEC * 1000) - Date.now()) / 1000));
+  function showRate(){ rateMsg.textContent = "Arizangiz hozirgina yuborildi. Yana ariza qoldirish uchun " + waitLeft() + " soniya kuting."; rateMsg.hidden = false; lockForm(); }
+  function lockForm(){
+    const left = waitLeft();
+    $$('button[type=submit]', form).forEach(b => b.disabled = left > 0);
+    clearTimeout(rlTimer);
+    if (left > 0) rlTimer = setTimeout(() => { rateMsg.hidden = true; lockForm(); }, left * 1000 + 50);
+  }
+  lockForm();
+
+  const newId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).replace(/[^\w-]/g, '');
+  let requestId = null, requestKey = null, sending = false;
+  const reported = new Set();
+
+  async function sendLead(payload){
+    if (!CONFIG.LEAD_ENDPOINT) throw new Error('endpoint_missing');
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const res = await fetch(CONFIG.LEAD_ENDPOINT, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(payload), signal: ctl.signal, redirect:'follow' });
+        const data = await res.json();
+        if (data && data.ok === true && Number(data.lead_id) > 0) return { id: Number(data.lead_id), duplicate: data.duplicate === true };
+        const er = new Error((data && data.error) || 'bad_response'); er.final = true; throw er;
+      } catch (err) { if (err.final || attempt === 1) throw err; }
+      finally { clearTimeout(t); }
+    }
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (sending || !trip) return;
+    if (form.website.value) return;                        // honeypot
+    if (waitLeft() > 0) { showRate(); return; }            // rate limit
+    const name = form.name.value.trim(), digits = phone.value.replace(/\D/g, '');
+    const pErr = phoneError(digits); let ok = true;
+    if (name.length < 2) { $('#f-name').classList.add('err'); ok = false; }
+    if (pErr) { $('#phone-err').textContent = pErr; $('#f-phone').classList.add('err'); ok = false; }
+    if (!ok) { (name.length < 2 ? $('#name') : phone).focus(); return; }
+
+    const key = [name, digits, trip.from, trip.to, trip.trip, trip.depart, trip.back, trip.flexible, trip.adults, trip.children, trip.infants].join('|');
+    if (!requestId || key !== requestKey) { requestId = newId(); requestKey = key; }
+    const payload = { request_id: requestId, name, phone: '+998' + digits, ...trip, source: 'search', ...attr,
+      page: location.origin + location.pathname, website: form.website.value, ...metaIds(),
+      event_source_url: location.href, user_agent: navigator.userAgent,
+      consent_version: CONFIG.PRIVACY_URL ? CONFIG.CONSENT_VERSION : '' };
+    const btn = form.querySelector('button[type=submit]:not(.fe-retry)');
+    const all = $$('button[type=submit]', form);
+    sending = true; errBox.hidden = true; all.forEach(b => b.disabled = true); btn.classList.add('loading');
+    try {
+      const res = await sendLead(payload), leadId = res.id;
+      // Takroriy ariza (shu raqamdan 30 daqiqa ichida) — Lead qayta yuborilmaydi.
+      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source: 'search' }); }
+      requestId = null; requestKey = null;
+      $('#thanks-name').textContent = 'Rahmat, ' + name.split(/\s+/)[0];
+      lastOk = Date.now(); shownDone = true;
+      try { localStorage.setItem(RL_KEY, String(lastOk)); } catch(e) {}
+      form.reset(); modal.classList.add('done');
+    } catch (err) {
+      errBox.hidden = false; errBox.scrollIntoView({ block:'nearest' });
+    } finally {
+      sending = false; btn.classList.remove('loading'); all.forEach(b => b.disabled = false); lockForm();
+    }
+  });
+})();
+</script>
+</body>
+</html>
