@@ -111,7 +111,7 @@ function validate(r) {
   const place = x => { const t = String(x || '').trim(); return t.length >= 2 && t.length <= 60; };
   if (!place(r.from)) return 'bad_from';
   if (!place(r.to)) return 'bad_to';
-  if (['oneway', 'return'].indexOf(r.trip) < 0) return 'bad_trip';
+  if (['oneway', 'return', 'tour'].indexOf(r.trip) < 0) return 'bad_trip';
   const day = /^\d{4}-\d{2}-\d{2}$/;
   const flexible = r.flexible === true;
   if (!flexible && !day.test(r.depart || '')) return 'bad_depart';
@@ -154,7 +154,7 @@ function createLead(r, token) {
   const tags = [{ name: SOURCE_LABEL }, { name: 'aviachipta' }];
   if (fromAds) tags.push({ name: 'target' });
   const lead = {
-    name: SOURCE_LABEL + ' — ' + name + ' (' + clean(r.from, 30) + ' → ' + clean(r.to, 30) + ')',
+    name: SOURCE_LABEL + ' — ' + name + ' (' + clean(r.from, 30) + ' → ' + clean(r.to, 30) + (r.trip === 'tour' ? ', tur' : '') + ')',
     pipeline_id: PIPELINE_ID,
     status_id: STATUS_ID,
     custom_fields_values: fields.concat(tracking),
@@ -185,7 +185,7 @@ function noteLines(r, now) {
     'Ism: ' + clean(r.name, 60),
     'Telefon: ' + r.phone,
     'Marshrut: ' + clean(r.from, 60) + ' → ' + clean(r.to, 60),
-    'Tur: ' + (r.trip === 'return' ? 'borish-qaytish' : 'bir tomonga'),
+    'Tur: ' + (r.trip === 'tour' ? 'tayyor tur paket (sana so\'rov bo\'yicha)' : r.trip === 'return' ? 'borish-qaytish' : 'bir tomonga'),
     'Ketish: ' + (r.depart ? ymd(r.depart) : 'aniq emas') + (r.flexible === true ? ' (sana aniq emas / moslashuvchan)' : ''),
     'Qaytish: ' + (r.trip !== 'return' ? '—' : r.back ? ymd(r.back) : 'belgilanmagan'),
     "Yo'lovchilar: kattalar " + Number(r.adults) + ', bolalar (2–11) ' + Number(r.children) + ', chaqaloqlar (0–2) ' + Number(r.infants),

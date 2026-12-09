@@ -25,3 +25,6 @@ Mock `script.google.com/macros`, stub `connect.facebook.net`. Jonli sinov faqat 
 
 ## Dizayn
 Logo: `assets/logo.webp` (egasi bergan rasmiy logo). Ranglar logodan: ko'k `#0B3A9A`, oltin `#DDB24A`. Saytda boshqa loyiha (Centrum) nomi yoki logosi ko'rinmasligi kerak. Mobil birinchi o'rinda: forma 360–390 px da bir ekranga sig'ishi, tugmalar katta. «Rahmat» oynasida telefonlar (CONFIG.PHONES) katta tugma bo'lib chiqadi.
+
+## Tayyor turlar
+`#tours` kartalari (Bali, Dubay, ...) bosilganda forma darhol ochiladi: `trip:'tour'`, `flexible:true`, sana yo'q, `source:'tour'`; ism, telefon va «necha kishi» (1/2/3/4+ → `adults`). Tur tarkibi/narxi saytda yozilmaydi (menejer aytadi). Aeroport: qidiruv maydonlari erkin matn; ro'yxat takliflarida IATA kodi bor («Dubay (DXB)»), foydalanuvchi shahar, aeroport nomi yoki kodni yozishi mumkin — menejer aniqlaydi.

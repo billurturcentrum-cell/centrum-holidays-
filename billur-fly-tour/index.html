@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .photo img{width:100%;height:100%;object-fit:cover}
 .display{font-weight:400;letter-spacing:-.045em;line-height:.95}
 h1.display{font-size:clamp(44px,6.2vw,96px)}
-h2.display{font-size:clamp(38px,5.2vw,78px)}
+h2.display{font-size:clamp(34px,4.4vw,64px)}
 .h3{font-size:clamp(24px,2.2vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
 .lead{font-size:clamp(17px,1.3vw,20px);color:var(--muted);line-height:1.5}
 .num{font-weight:300;font-size:clamp(56px,7vw,110px);letter-spacing:-.06em;line-height:.8;color:var(--brand)}
@@ -123,7 +123,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 
 /* sections */
 .sec{margin-top:var(--gap)}
-.sec-head{padding:72px 48px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+.sec-head{padding:44px 44px 32px;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
 .sec-head .lead{max-width:460px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
 .step-card{padding:36px;min-height:360px;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
@@ -151,7 +151,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .chip:hover{background:var(--brand);color:#fff}
 
 .why{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-.why .panel{padding:32px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.why .panel{padding:28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
 .why .ico{width:34px;height:34px;color:var(--brand);stroke-width:1.4}
 .why b{font-weight:500;font-size:24px;letter-spacing:-.03em;display:block;line-height:1.1;margin-bottom:6px}
 .why p{color:var(--muted)}
@@ -219,6 +219,11 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .err-msg{display:none;color:#E5484D;font-size:13px;margin:6px 0 0 20px}
 .field.err .err-msg{display:block}
 .hp{position:absolute;left:-9999px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{margin:0!important;height:52px;border-radius:999px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:500;cursor:pointer;font-size:17px}
+.seg input:checked + label{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible + label{outline:3px solid rgba(11,58,154,.4)}
 .expect{font-size:14px;background:var(--brand-l);border-radius:var(--r-sm);padding:12px 16px;margin:14px 0 0;text-align:center;line-height:1.45}
 .rate-msg{font-size:14px;color:#8A5A00;background:#FFF7E6;border-radius:var(--r-sm);padding:12px 16px;margin:12px 0 0;text-align:center}
 .privacy{font-size:13px;color:var(--muted);text-align:center;display:flex;justify-content:center;gap:6px;align-items:center;margin-top:12px}
@@ -329,9 +334,8 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
     <div class="bar">
       <a class="logo" href="#top" aria-label="Billur Fly Tour"><img src="assets/logo.webp" alt="Billur Fly Tour" width="52" height="52"></a>
       <nav class="nav">
-        <a href="#how">Qanday ishlaydi</a>
-        <a href="#destinations">Yo'nalishlar</a>
-        <a href="#why">Nega biz</a>
+        <a href="#tours">Turlar</a>
+        <a href="#flights">Aviachipta</a>
         <a href="#faq">Savollar</a>
       </nav>
       <div class="right">
@@ -353,9 +357,9 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
           <input type="radio" name="trip" id="t-one" value="oneway"><label for="t-one">Bir tomonga</label>
         </div>
         <div class="row2 route">
-          <label class="sf" id="sf-from"><small>Qayerdan</small><input id="from" name="from" type="text" list="dl-from" value="Toshkent" maxlength="60" placeholder="Shahar" autocomplete="off"></label>
+          <label class="sf" id="sf-from"><small>Qayerdan</small><input id="from" name="from" type="text" list="dl-from" value="Toshkent (TAS)" maxlength="60" placeholder="Shahar" autocomplete="off"></label>
           <button type="button" class="swap" id="swap" aria-label="Almashtirish"><svg class="ico"><use href="#i-swap"/></svg></button>
-          <label class="sf" id="sf-to"><small>Qayerga</small><input id="to" name="to" type="text" list="dl-to" maxlength="60" placeholder="Shahar yoki davlat" autocomplete="off"></label>
+          <label class="sf" id="sf-to"><small>Qayerga</small><input id="to" name="to" type="text" list="dl-to" maxlength="60" placeholder="Shahar, aeroport yoki kod" autocomplete="off"></label>
         </div>
         <div class="row2 dates">
           <label class="sf" id="sf-dep"><small>Ketish sanasi</small><input id="depart" name="depart" type="date"></label>
@@ -375,8 +379,8 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
         <button class="btn btn-gold" type="submit"><svg class="ico"><use href="#i-search"/></svg>Chipta narxini bilish</button>
         <p class="s-note">Qaytish sanasi ixtiyoriy. Keyingi qadamda faqat ism va telefon so'raymiz.</p>
       </form>
-      <datalist id="dl-from"><option value="Toshkent"><option value="Samarqand"><option value="Buxoro"><option value="Andijon"><option value="Namangan"><option value="Farg'ona"><option value="Qarshi"><option value="Urganch"><option value="Nukus"><option value="Termiz"><option value="Navoiy"></datalist>
-      <datalist id="dl-to"><option value="Istanbul"><option value="Antalya"><option value="Dubay"><option value="Bali"><option value="Bangkok"><option value="Phuket"><option value="Kuala-Lumpur"><option value="Seul"><option value="Maldiv orollari"><option value="Boku"><option value="Tbilisi"><option value="Moskva"><option value="Sankt-Peterburg"><option value="Sharm-el-Sheyx"><option value="Hurgada"><option value="Dehli"><option value="Goa"><option value="Pekin"><option value="Tokio"><option value="Singapur"><option value="Kolombo"><option value="Kair"><option value="Parij"><option value="Rim"><option value="London"><option value="Nyu-York"></datalist>
+      <datalist id="dl-from"><option value="Toshkent (TAS)"><option value="Samarqand (SKD)"><option value="Buxoro (BHK)"><option value="Andijon (AZN)"><option value="Namangan (NMA)"><option value="Farg'ona (FEG)"><option value="Qarshi (KSQ)"><option value="Urganch (UGC)"><option value="Nukus (NCU)"><option value="Termiz (TMJ)"><option value="Navoiy (NVI)"></datalist>
+      <datalist id="dl-to"><option value="Istanbul (IST)"><option value="Antalya (AYT)"><option value="Dubay (DXB)"><option value="Bali (DPS)"><option value="Bangkok (BKK)"><option value="Phuket (HKT)"><option value="Kuala-Lumpur (KUL)"><option value="Seul (ICN)"><option value="Maldiv orollari (MLE)"><option value="Boku (GYD)"><option value="Tbilisi (TBS)"><option value="Moskva (MOW)"><option value="Sankt-Peterburg (LED)"><option value="Sharm-el-Sheyx (SSH)"><option value="Hurgada (HRG)"><option value="Dehli (DEL)"><option value="Goa (GOI)"><option value="Pekin (PEK)"><option value="Tokio (TYO)"><option value="Singapur (SIN)"><option value="Kolombo (CMB)"><option value="Kair (CAI)"><option value="Parij (PAR)"><option value="Rim (ROM)"><option value="London (LON)"><option value="Nyu-York (NYC)"></datalist>
     </div>
     <div class="photo hero-r">
       <img src="assets/img/wing-clouds.webp" alt="Samolyot qanoti bulutlar ustida" fetchpriority="high">
@@ -385,51 +389,35 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
     </div>
   </section>
 
-  <section class="sec" id="how">
+  <section class="sec" id="tours">
     <div class="panel"><div class="sec-head">
-      <h2 class="display">Qanday<br>ishlaydi</h2>
-      <p class="lead">Uzun anketa yo'q: yo'nalish, sana va yo'lovchilar soni, so'ng ism va telefon.</p>
-    </div></div>
-    <div class="steps" style="margin-top:var(--gap)">
-      <div class="panel gray step-card reveal"><span class="num">1</span><div><b>Yo'nalishni tanlang</b><p>Qayerdan, qayerga va ketish sanasini kiriting. Sana aniq bo'lmasa, shuni belgilang.</p></div></div>
-      <div class="panel gray step-card reveal"><span class="num">2</span><div><b>Ism va telefon</b><p>Yana ikkita maydon — ro'yxatdan o'tish ham, to'lov ham talab qilinmaydi.</p></div></div>
-      <div class="photo step-card photo-c reveal"><img src="assets/img/window-airport.webp" alt="Samolyot oynasidan aeroport ko'rinishi" loading="lazy"><div class="over"><span class="num" style="color:#fff">3</span><b style="margin-top:14px">Menejer qo'ng'iroq qiladi</b></div></div>
-    </div>
-  </section>
-
-  <section class="sec" id="destinations">
-    <div class="panel"><div class="sec-head">
-      <h2 class="display">Qayerga<br>uchamiz?</h2>
-      <p class="lead">O'zbekistondan borish mumkin bo'lgan istalgan yo'nalish. Tanlang — qidiruvga o'zi qo'yiladi.</p>
+      <h2 class="display">Tayyor<br>turlar</h2>
+      <p class="lead">Tur paketni tanlang va ism-telefon qoldiring — sanalarni va shartlarni menejer aytadi.</p>
     </div></div>
     <div class="dests" style="margin-top:var(--gap)">
-      <button class="photo dest wide reveal" data-to="Bali"><img src="assets/img/bali-gate.webp" alt="Bali, Indoneziya" loading="lazy"><div class="top"><span class="pill glass">Indoneziya</span></div><div class="btm"><b>Bali</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest reveal" data-to="Dubay"><img src="assets/img/dubai.webp" alt="Dubay, BAA" loading="lazy"><div class="top"><span class="pill glass">BAA</span></div><div class="btm"><b>Dubay</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest reveal" data-to="Istanbul"><img src="assets/img/istanbul.webp" alt="Istanbul, Turkiya" loading="lazy"><div class="top"><span class="pill glass">Turkiya</span></div><div class="btm"><b>Istanbul</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest reveal" data-to="Bangkok"><img src="assets/img/bangkok.webp" alt="Bangkok, Tailand" loading="lazy"><div class="top"><span class="pill glass">Tailand</span></div><div class="btm"><b>Bangkok</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest reveal" data-to="Kuala-Lumpur"><img src="assets/img/kuala-lumpur.webp" alt="Kuala-Lumpur, Malayziya" loading="lazy"><div class="top"><span class="pill glass">Malayziya</span></div><div class="btm"><b>Kuala-Lumpur</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest wide reveal" data-to="Maldiv orollari"><img src="assets/img/maldives.webp" alt="Maldiv orollari" loading="lazy"><div class="top"><span class="pill glass">Maldiv</span></div><div class="btm"><b>Maldiv orollari</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest wide reveal" data-to="Seul"><img src="assets/img/seoul.webp" alt="Seul, Janubiy Koreya" loading="lazy"><div class="top"><span class="pill glass">Janubiy Koreya</span></div><div class="btm"><b>Seul</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
-      <button class="photo dest wide reveal" data-to="Antalya"><img src="assets/img/antalya.webp" alt="Turkiya sohili, Antalya" loading="lazy"><div class="top"><span class="pill glass">Turkiya</span></div><div class="btm"><b>Antalya</b><span>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-tour="Bali"><img src="assets/img/bali-gate.webp" alt="Bali, Indoneziya" loading="lazy"><div class="top"><span class="pill glass">Tur · Indoneziya</span></div><div class="btm"><b>Bali</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-tour="Dubay"><img src="assets/img/dubai.webp" alt="Dubay, BAA" loading="lazy"><div class="top"><span class="pill glass">Tur · BAA</span></div><div class="btm"><b>Dubay</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-tour="Istanbul"><img src="assets/img/istanbul.webp" alt="Istanbul, Turkiya" loading="lazy"><div class="top"><span class="pill glass">Tur · Turkiya</span></div><div class="btm"><b>Istanbul</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-tour="Bangkok"><img src="assets/img/bangkok.webp" alt="Bangkok, Tailand" loading="lazy"><div class="top"><span class="pill glass">Tur · Tailand</span></div><div class="btm"><b>Bangkok</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest reveal" data-tour="Kuala-Lumpur"><img src="assets/img/kuala-lumpur.webp" alt="Kuala-Lumpur, Malayziya" loading="lazy"><div class="top"><span class="pill glass">Tur · Malayziya</span></div><div class="btm"><b>Kuala-Lumpur</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-tour="Maldiv orollari"><img src="assets/img/maldives.webp" alt="Maldiv orollari" loading="lazy"><div class="top"><span class="pill glass">Tur · Maldiv</span></div><div class="btm"><b>Maldiv orollari</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-tour="Seul"><img src="assets/img/seoul.webp" alt="Seul, Janubiy Koreya" loading="lazy"><div class="top"><span class="pill glass">Tur · Janubiy Koreya</span></div><div class="btm"><b>Seul</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
+      <button class="photo dest wide reveal" data-tour="Antalya"><img src="assets/img/antalya.webp" alt="Turkiya sohili, Antalya" loading="lazy"><div class="top"><span class="pill glass">Tur · Turkiya</span></div><div class="btm"><b>Antalya</b><span>Sanani bilish <svg class="ico"><use href="#i-arrow"/></svg></span></div></button>
     </div>
     <p class="photo-note">Rasmlar: <a href="https://www.pexels.com/license/" target="_blank" rel="noopener" style="text-decoration:underline">Pexels</a></p>
-    <div class="panel more reveal">
-      <b class="h3">Boshqa yo'nalishlar</b>
+    <div class="panel more reveal" id="flights">
+      <b class="h3">Faqat aviachipta kerakmi?</b>
+      <p class="lead" style="margin-top:8px">Yo'nalishni tanlang — qidiruvga o'zi qo'yiladi. Ro'yxatda yo'qmi? Qidiruvga istalgan shahar, aeroport yoki kodni yozing.</p>
       <div class="chips">
         <button class="chip" data-to="Boku">Boku · Ozarbayjon</button><button class="chip" data-to="Tbilisi">Tbilisi · Gruziya</button><button class="chip" data-to="Moskva">Moskva · Rossiya</button><button class="chip" data-to="Sankt-Peterburg">Sankt-Peterburg</button>
         <button class="chip" data-to="Sharm-el-Sheyx">Sharm-el-Sheyx</button><button class="chip" data-to="Hurgada">Hurgada</button><button class="chip" data-to="Dehli">Dehli · Hindiston</button><button class="chip" data-to="Goa">Goa</button>
         <button class="chip" data-to="Pekin">Pekin · Xitoy</button><button class="chip" data-to="Tokio">Tokio · Yaponiya</button><button class="chip" data-to="Singapur">Singapur</button><button class="chip" data-to="Phuket">Phuket</button>
         <button class="chip" data-to="Kolombo">Shri-Lanka</button><button class="chip" data-to="Kair">Kair · Misr</button><button class="chip" data-to="Parij">Parij</button><button class="chip" data-to="Rim">Rim</button><button class="chip" data-to="London">London</button><button class="chip" data-to="Nyu-York">Nyu-York</button>
       </div>
-      <p class="lead" style="margin-top:20px">Ro'yxatda yo'qmi? Qidiruvga istalgan shahar yoki davlatni yozing.</p>
     </div>
   </section>
 
   <section class="sec" id="why">
-    <div class="panel"><div class="sec-head">
-      <h2 class="display">Nega<br>bizdan</h2>
-      <p class="lead">Ariza jarayoni sizning vaqtingizni tejash uchun qurilgan.</p>
-    </div></div>
     <div class="why" style="margin-top:var(--gap)">
       <div class="panel reveal"><svg class="ico"><use href="#i-bolt"/></svg><div><b>1 daqiqada ariza</b><p>Yo'nalish, sana, ism va telefon — shuncha. Ortiqcha savollar yo'q.</p></div></div>
       <div class="panel reveal"><svg class="ico"><use href="#i-gift"/></svg><div><b>Ariza bepul</b><p>Ariza qoldirish hech narsaga majbur qilmaydi va oldindan to'lov talab qilinmaydi.</p></div></div>
@@ -480,6 +468,13 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
       <h3 id="modal-title">Deyarli tayyor!</h3>
       <div class="summary" id="summary"></div>
       <form id="lead-form" novalidate>
+        <div class="field" id="tourpax" hidden><label>Necha kishi boradi?</label>
+          <div class="seg" role="radiogroup">
+            <input type="radio" name="tpax" id="tp1" value="1" checked><label for="tp1">1</label>
+            <input type="radio" name="tpax" id="tp2" value="2"><label for="tp2">2</label>
+            <input type="radio" name="tpax" id="tp3" value="3"><label for="tp3">3</label>
+            <input type="radio" name="tpax" id="tp4" value="4"><label for="tp4">4+</label>
+          </div></div>
         <div class="field" id="f-name"><label for="name">Ismingiz</label>
           <input class="input" id="name" name="name" type="text" autocomplete="name" placeholder="Ismingizni yozing" maxlength="60">
           <div class="err-msg">Iltimos, ismingizni kiriting</div></div>
@@ -613,11 +608,11 @@ const CONFIG = {
     const a = e.target.closest && e.target.closest('a[href^="tel:"]');
     if (a) try { window.fbq && fbq('track', 'Contact'); } catch(_) {}
   });
-  const dsec = $('#destinations');
+  const dsec = $('#tours');
   if (dsec && 'IntersectionObserver' in window) {
     const vo = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) {
       vo.disconnect();
-      try { window.fbq && fbq('track', 'ViewContent', { content_name: 'Aviachipta yo\'nalishlari', content_category: 'aviachipta' }); } catch(_) {}
+      try { window.fbq && fbq('track', 'ViewContent', { content_name: 'Tayyor turlar', content_category: 'tur' }); } catch(_) {}
     } }, { threshold: .3 });
     vo.observe(dsec);
   }
@@ -712,28 +707,38 @@ const CONFIG = {
 
   /* ---- Modal (ism + telefon) ---- */
   const modal = $('#modal'), form = $('#lead-form'), phone = $('#phone');
-  let trip = null, lastFocus = null, warmed = false;
+  let trip = null, lastFocus = null, warmed = false, srcName = 'search';
   const fmtD = s => s.split('-').reverse().join('.');
   function summaryChips(t){
-    const c = [esc(t.from) + ' → ' + esc(t.to), t.trip === 'return' ? 'Borish–qaytish' : 'Bir tomonga'];
-    c.push(t.flexible ? 'Sana aniq emas' : fmtD(t.depart) + (t.back ? ' – ' + fmtD(t.back) : ''));
-    c.push(paxText());
+    const c = [esc(t.from) + ' → ' + esc(t.to), t.trip === 'tour' ? 'Tur paket' : t.trip === 'return' ? 'Borish–qaytish' : 'Bir tomonga'];
+    c.push(t.trip === 'tour' ? 'Sanani menejer aytadi' : t.flexible ? 'Sana aniq emas' : fmtD(t.depart) + (t.back ? ' – ' + fmtD(t.back) : ''));
+    if (t.trip !== 'tour') c.push(paxText());
+    else c.push(t.adults + (t.adults === 4 ? '+ kishi' : ' kishi'));
     return c.map(x => `<span>${x}</span>`).join('');
   }
   function warmUp(){ if (warmed || !CONFIG.LEAD_ENDPOINT) return; warmed = true; try { fetch(CONFIG.LEAD_ENDPOINT, { method:'GET', cache:'no-store' }).catch(() => {}); } catch(e) {} }
   function openModal(){
     lastFocus = document.activeElement;
     $('#summary').innerHTML = summaryChips(trip);
+    $('#tourpax').hidden = trip.trip !== 'tour';
+    $('#modal-title').textContent = trip.trip === 'tour' ? trip.to + ' turi: sanani bilib oling' : 'Deyarli tayyor!';
+    $('.btn-label', form).textContent = trip.trip === 'tour' ? 'Sanani bilish' : 'Narxni bilish';
     modal.classList.toggle('done', shownDone && waitLeft() > 0); modal.classList.add('open');
     if (!shownDone && waitLeft() > 0) showRate();
     modal.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
     setTimeout(() => $('#name').focus({ preventScroll: true }), 300);
-    track('open', { source: 'search' }); warmUp();
+    track('open', { source: srcName }); warmUp();
   }
   function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus({ preventScroll: true }); }
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (modal.classList.contains('open')) closeModal(); else if (vbox.classList.contains('open')) closeVideo(); else paxOpen(false); });
-  sForm.addEventListener('submit', e => { e.preventDefault(); const t = validateSearch(); if (!t) return; trip = t; paxOpen(false); openModal(); });
+  sForm.addEventListener('submit', e => { e.preventDefault(); const t = validateSearch(); if (!t) return; trip = t; srcName = 'search'; paxOpen(false); openModal(); });
+  // Tayyor tur: sana so'ralmaydi — menejer aytadi. Faqat ism, telefon va necha kishi.
+  $$('[data-tour]').forEach(b => b.addEventListener('click', () => {
+    trip = { from: fromI.value.trim().length >= 2 ? fromI.value.trim() : 'Toshkent (TAS)', to: b.dataset.tour, trip: 'tour', depart: '', back: '', flexible: true, adults: 1, children: 0, infants: 0 };
+    srcName = 'tour'; $('#tp1').checked = true; openModal();
+  }));
+  $$('input[name=tpax]', form).forEach(r => r.addEventListener('change', () => { if (trip && trip.trip === 'tour') { trip.adults = Number(r.value); $('#summary').innerHTML = summaryChips(trip); } }));
 
   phone.addEventListener('input', () => {
     let d = phone.value.replace(/\D/g,''); if (d.startsWith('998') && d.length > 9) d = d.slice(3); d = d.slice(0,9);
@@ -795,7 +800,7 @@ const CONFIG = {
 
     const key = [name, digits, trip.from, trip.to, trip.trip, trip.depart, trip.back, trip.flexible, trip.adults, trip.children, trip.infants].join('|');
     if (!requestId || key !== requestKey) { requestId = newId(); requestKey = key; }
-    const payload = { request_id: requestId, name, phone: '+998' + digits, ...trip, source: 'search', ...attr,
+    const payload = { request_id: requestId, name, phone: '+998' + digits, ...trip, source: srcName, ...attr,
       page: location.origin + location.pathname, website: form.website.value, ...metaIds(),
       event_source_url: location.href, user_agent: navigator.userAgent,
       consent_version: CONFIG.PRIVACY_URL ? CONFIG.CONSENT_VERSION : '' };
@@ -805,7 +810,7 @@ const CONFIG = {
     try {
       const res = await sendLead(payload), leadId = res.id;
       // Takroriy ariza (shu raqamdan 30 daqiqa ichida) — Lead qayta yuborilmaydi.
-      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source: 'search' }); }
+      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source: srcName }); }
       requestId = null; requestKey = null;
       $('#thanks-name').textContent = 'Rahmat, ' + name.split(/\s+/)[0];
       lastOk = Date.now(); shownDone = true;
