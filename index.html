@@ -914,6 +914,13 @@ const CONFIG = {
     document.body.style.overflow = 'hidden';
     setTimeout(() => $('#name').focus({preventScroll:true}), 300);
     track('open', {source});
+    warmUp();
+  }
+  // Forma ochilganda serverni oldindan uyg'otamiz (bo'sh GET, ma'lumotsiz) — yuborish tezroq bo'ladi.
+  let warmed = false;
+  function warmUp(){
+    if (warmed || !CONFIG.LEAD_ENDPOINT) return; warmed = true;
+    try { fetch(CONFIG.LEAD_ENDPOINT, { method: 'GET', cache: 'no-store' }).catch(() => {}); } catch(e) {}
   }
   function closeModal(){
     modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
