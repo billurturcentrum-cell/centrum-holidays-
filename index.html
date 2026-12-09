@@ -16,18 +16,18 @@
 <link rel="preload" as="image" href="assets/img/hero-kaaba-night.webp">
 
 <!-- ====== PIXELLAR (Meta / Google / TikTok) shu yerga qo'yiladi ====== -->
-<!-- Meta Pixel (Centrum Holidays, 1770265364295987) -->
+<!-- Meta Pixel / Dataset (Centrum Holidays Umra, 1211019641494005) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1770265364295987');
+fbq('init','1211019641494005');
 fbq('track','PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1770265364295987&ev=PageView&noscript=1"></noscript>
-<!-- Forma yuborilganda avtomatik: fbq('track','Lead'), gtag('event','generate_lead'), ttq.track('SubmitForm') -->
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1211019641494005&ev=PageView&noscript=1"></noscript>
+<!-- Avtomatik: Lead (CRM lead_id dan keyin, eventID lead_<id>, server CAPI bilan dedup), Contact (tel: bosilganda), ViewContent (#package ko'ringanda) -->
 
 <style>
 :root{
@@ -947,6 +947,29 @@ const CONFIG = {
     } catch(e) {}
   }
 
+  // Contact — telefon (tel:) havolasi bosilganda. ViewContent — paket/narx bo'limi bir marta ko'ringanda.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) try { window.fbq && fbq('track', 'Contact'); } catch(_) {}
+  });
+  const pkg = $('#package');
+  if (pkg && 'IntersectionObserver' in window) {
+    const vo = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) {
+      vo.disconnect();
+      try { window.fbq && fbq('track', 'ViewContent', { content_name: 'Umra STANDART paket', content_category: 'umra' }); } catch(_) {}
+    } }, { threshold: .4 });
+    vo.observe(pkg);
+  }
+
+  // CAPI uchun: Meta cookie'lari (_fbp, _fbc). _fbc bo'lmasa fbclid'dan Meta formatida tuziladi.
+  const cookie = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || '';
+  const metaIds = () => {
+    const fbp = cookie('_fbp');
+    let fbc = cookie('_fbc');
+    if (!fbc && attr.fbclid) fbc = 'fb.1.' + Date.now() + '.' + attr.fbclid;
+    return { fbp, fbc };
+  };
+
   if (CONFIG.PRIVACY_URL) { const pv = $('#privacy'); pv.querySelector('a').href = CONFIG.PRIVACY_URL; pv.hidden = false; }
 
   const errBox = $('#form-error');
@@ -987,7 +1010,8 @@ const CONFIG = {
     if (!requestId || key !== requestKey) { requestId = newId(); requestKey = key; }   // shu arizani qayta yuborish — o'sha ID
 
     const payload = { request_id: requestId, name, phone: '+998' + digits, people, source, ...attr,
-      page: location.origin + location.pathname, website: form.website.value };
+      page: location.origin + location.pathname, website: form.website.value,
+      ...metaIds(), event_source_url: location.href, user_agent: navigator.userAgent };
     const btn = form.querySelector('button[type=submit]:not(.fe-retry)');
     const all = $$('button[type=submit]', form);
     sending = true; errBox.hidden = true;
