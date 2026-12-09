@@ -501,12 +501,13 @@ h2.display{font-size:clamp(34px,4.4vw,64px)}
 const CONFIG = {
   // Google Apps Script Web app URL (.../exec) — google-apps-script.gs. Bo'sh bo'lsa forma xato ko'rsatadi.
   LEAD_ENDPOINT: "",
-  PIXEL_ID: "",                 // Billur Meta pixel/dataset ID (hali berilmagan). Bo'sh bo'lsa pixel yuklanmaydi.
+  PIXEL_ID: "4622895071373872", // Billur Fly Tour Meta pixel/dataset ID (maxfiy emas). Bo'sh bo'lsa pixel yuklanmaydi.
   PRIVACY_URL: "privacy.html",
   CONSENT_VERSION: "privacy-billur-2026-12-09",   // privacy.html matni o'zgarsa — yangi versiya (CRMga yoziladi)
   RATE_LIMIT_SEC: 60,           // bir brauzerdan muvaffaqiyatli arizalar orasidagi minimal vaqt
   PHONES: [],                   // masalan ["+998 90 123 45 67"] — egasi bergach to'ldiriladi
   TELEGRAM: "",                 // masalan "https://t.me/username"
+  WHATSAPP: "",                 // masalan "https://wa.me/998901234567"
   WORK_HOURS: "",               // masalan "Har kuni 09:00–21:00"
   ADDRESS: "Toshkent viloyati, Zangiota tumani, Qatortol QFY, Obod mahallasi, Markaz shoh ko'chasi, 3-tor ko'chasi, 6-uy",
   MAP_URL: "",                  // Google Maps havolasi
@@ -534,7 +535,8 @@ const CONFIG = {
   /* ---- Kontaktlar (sozlanganlarigina ko'rsatiladi) ---- */
   const tel = p => 'tel:' + p.replace(/[^\d+]/g, '');
   const contactBtns = cls => CONFIG.PHONES.map(p => `<a class="btn ${cls}" href="${tel(p)}"><svg class="ico"><use href="#i-phone"/></svg>${esc(p)}</a>`).join('')
-    + (CONFIG.TELEGRAM ? `<a class="btn ${cls}" href="${esc(CONFIG.TELEGRAM)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>` : '');
+    + (CONFIG.TELEGRAM ? `<a class="btn ${cls}" href="${esc(CONFIG.TELEGRAM)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-tg"/></svg>Telegram</a>` : '')
+    + (CONFIG.WHATSAPP ? `<a class="btn ${cls}" href="${esc(CONFIG.WHATSAPP)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-phone"/></svg>WhatsApp</a>` : '');
   if (CONFIG.PHONES[0]) {
     const h = $('#hdr-phone'); h.href = tel(CONFIG.PHONES[0]); h.querySelector('span').textContent = CONFIG.PHONES[0]; h.hidden = false;
     const m = $('#mbar-call'); m.href = tel(CONFIG.PHONES[0]); m.hidden = false;
@@ -543,7 +545,7 @@ const CONFIG = {
   $('#fe-contacts').innerHTML = contactBtns('btn-line');
   $('#ok-contacts').innerHTML = contactBtns('');
   $$('#ok-contacts a').forEach(a => a.classList.toggle('tg', !a.href.startsWith('tel:')));
-  $('#callnow').hidden = !CONFIG.PHONES.length && !CONFIG.TELEGRAM;
+  $('#callnow').hidden = !CONFIG.PHONES.length && !CONFIG.TELEGRAM && !CONFIG.WHATSAPP;
   if (CONFIG.LEGAL) $('#legal').innerHTML = esc(CONFIG.LEGAL) + '<br>';
   if (CONFIG.ADDRESS) $('#addr').innerHTML = esc(CONFIG.ADDRESS) + (CONFIG.MAP_URL ? ` · <a href="${esc(CONFIG.MAP_URL)}" target="_blank" rel="noopener">Xaritada</a>` : '') + '<br>';
   if (CONFIG.WORK_HOURS) { $('#hours').textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; $('#hours').after(document.createElement('br')); const wh = $('#work-hours'); wh.textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; wh.hidden = false; }
@@ -576,7 +578,7 @@ const CONFIG = {
   function track(ev, data){
     try {
       if (ev === 'lead') {
-        window.fbq && fbq('track', 'Lead', {}, { eventID: 'lead_' + data.lead_id });
+        window.fbq && fbq('track', 'Lead', { content_name: data.content_name, currency: 'USD' }, { eventID: 'lead_' + data.lead_id });
         window.gtag && gtag('event', 'generate_lead', { source: data.source });
       } else {
         window.fbq && fbq('trackCustom', 'OpenLeadForm', { source: data.source });
@@ -584,9 +586,12 @@ const CONFIG = {
       }
     } catch(e) {}
   }
+  // Contact: tel:, Telegram va WhatsApp havolalari bosilganda (raqam/manzil analitikaga yuborilmaydi).
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href^="tel:"]');
-    if (a) try { window.fbq && fbq('track', 'Contact'); } catch(_) {}
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    const ch = /^tel:/i.test(h) ? 'phone' : /(^|\/\/)(t\.me|telegram\.me)\/|^tg:/i.test(h) ? 'telegram' : /(wa\.me|whatsapp\.com)|^whatsapp:/i.test(h) ? 'whatsapp' : '';
+    if (ch) try { window.fbq && fbq('track', 'Contact', { content_name: ch }); } catch(_) {}
   });
   const dsec = $('#tours');
   if (dsec && 'IntersectionObserver' in window) {
@@ -790,7 +795,7 @@ const CONFIG = {
     try {
       const res = await sendLead(payload), leadId = res.id;
       // Takroriy ariza (shu raqamdan 30 daqiqa ichida) — Lead qayta yuborilmaydi.
-      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source: srcName }); }
+      if (!res.duplicate && !reported.has(leadId)) { reported.add(leadId); track('lead', { lead_id: leadId, source: srcName, content_name: trip.trip === 'tour' ? 'Tur: ' + String(trip.to).slice(0, 40) : 'Aviachipta qidiruv' }); }
       requestId = null; requestKey = null;
       $('#thanks-name').textContent = 'Rahmat, ' + name.split(/\s+/)[0];
       lastOk = Date.now(); shownDone = true;

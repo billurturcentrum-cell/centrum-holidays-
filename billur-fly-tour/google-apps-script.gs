@@ -14,8 +14,7 @@
  *      Execute as: Me          Who has access: Anyone
  *    Deploy → ruxsatlarni tasdiqlang → "Web app URL" (…/exec) ni nusxalang.
  * 4. URL index.html dagi CONFIG.LEAD_ENDPOINT ga qo'yiladi.
- * 5. Meta Conversions API (reklama uchun kerak): yuqoridagi META_PIXEL_ID konstantasiga Billur datasetining ID sini
- *    yozing (ID maxfiy emas), Script Properties → META_CAPI_TOKEN = Events Manager → dataset → Settings →
+ * 5. Meta Conversions API (reklama uchun kerak): META_PIXEL_ID yuqorida (4622895071373872). Script Properties → META_CAPI_TOKEN = Events Manager → dataset → Settings →
  *    Conversions API → Generate access token. Sinov uchun META_TEST_EVENT_CODE; sinovdan keyin O'CHIRING.
  *    Pixel ID yoki token bo'lmasa — CAPI o'tkazib yuboriladi, lid baribir saqlanadi va ok:true qaytadi.
  * 6. Mijozga avtomatik SMS (hozircha O'CHIQ): notifyLead_ — Script Properties: SMS_PROVIDER, SMS_TOKEN. Bo'lmasa jim o'tadi.
@@ -36,7 +35,7 @@ const TZ = 'Asia/Tashkent';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const CLICK_KEYS = ['fbclid', 'gclid', 'ttclid'];
 const TRACK_CODES = { fbclid: 'FBCLID', gclid: 'GCLID' };
-const META_PIXEL_ID = '';   // TODO: Billur Meta dataset/pixel ID (maxfiy emas). Bo'sh bo'lsa CAPI o'tkazib yuboriladi.
+const META_PIXEL_ID = '4622895071373872';   // Billur Fly Tour dataset/pixel ID (maxfiy emas). Bo'sh bo'lsa CAPI o'tkazib yuboriladi.
 const META_API = 'v26.0';
 const PHONE_WINDOW_SEC = 1800;   // bir telefondan 30 daqiqa ichida — yangi bitim emas, mavjudiga izoh
 
@@ -240,7 +239,8 @@ function metaLeadRequest(r, leadId, props) {
         event_id: 'lead_' + leadId,
         action_source: 'website',
         event_source_url: url || undefined,
-        user_data: ud
+        user_data: ud,
+        custom_data: { content_name: r.trip === 'tour' ? 'Tur: ' + clean(r.to, 40) : 'Aviachipta qidiruv', currency: 'USD' }   // brauzerdagi Lead bilan bir xil; value yo'q
       }]
     };
     const test = props.getProperty('META_TEST_EVENT_CODE');
