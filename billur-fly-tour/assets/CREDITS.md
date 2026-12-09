@@ -5,7 +5,6 @@
 | Fayl | Pexels ID | Joyi |
 |---|---|---|
 | wing-clouds | 1815396 | bosh rasm (qanot, bulutlar) |
-| window-airport | 1815385 | "qanday ishlaydi" |
 | istanbul | 2776897 | Istanbul |
 | dubai | 4083973 | Dubay |
 | bali-gate | 2166553 | Bali |

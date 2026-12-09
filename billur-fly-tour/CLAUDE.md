@@ -7,7 +7,7 @@ Umra fayllariga TEGMANG. Umra `CLAUDE.md` dagi umumiy qoidalar (lead contract, `
 - `index.html` — butun sayt. Sozlamalar `CONFIG` da: `LEAD_ENDPOINT`, `PIXEL_ID`, `PHONES`, `TELEGRAM`, `WORK_HOURS`, `ADDRESS`, `MAP_URL`, `LEGAL`, `FACTS`, `VIDEOS`, `FAQ`. Bo'sh qiymat — tegishli blok yashiriladi.
 - `privacy.html` — maxfiylik siyosati (operator ma'lumotlari Umra'dagi tasdiqlangan matndan; aloqa telefoni egasi bergach qo'shiladi). Matn o'zgarsa `CONFIG.CONSENT_VERSION` ni yangilang.
 - `google-apps-script.gs` — ALOHIDA Apps Script loyihasi (Umra'nikidan farqli /exec URL). `AMO_TOKEN`, `META_CAPI_TOKEN` faqat Script Properties'da. `META_PIXEL_ID` konstantasi Billur datasetining ID si (bo'sh bo'lsa CAPI o'tkazib yuboriladi).
-- `assets/img/` — Pexels rasmlari, `assets/CREDITS.md`.
+- `assets/img/` — Pexels rasmlari (webp, 600–800 px, har biri ≤ ~90 KB), `assets/CREDITS.md`. Tezlik: shrift bloklamaydi, pixel `load`dan keyin yuklanadi (fbq navbati saqlanadi), rasmlar lazy.
 
 ## Forma
 Qidiruv kartasi: qayerdan, qayerga, borish–qaytish / bir tomonga, ketish sanasi (majburiy, yoki «Sana aniq emas»), qaytish (ixtiyoriy), kattalar/bolalar/chaqaloqlar. Keyingi qadam (modal): ism + telefon (+ yashirin `website` honeypot).
