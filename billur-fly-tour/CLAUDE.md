@@ -22,3 +22,6 @@ Pixel: `CONFIG.PIXEL_ID` (hali berilmagan). Eventlar: PageView, ViewContent (#de
 
 ## Test
 Mock `script.google.com/macros`, stub `connect.facebook.net`. Jonli sinov faqat «TEST BILLUR SAYT» / `+998900000000`; har bir test bitim ID sini egasiga yozing.
+
+## Dizayn
+Logo: `assets/logo.webp` (egasi bergan rasmiy logo). Ranglar logodan: ko'k `#0B3A9A`, oltin `#DDB24A`. Saytda boshqa loyiha (Centrum) nomi yoki logosi ko'rinmasligi kerak. Mobil birinchi o'rinda: forma 360–390 px da bir ekranga sig'ishi, tugmalar katta. «Rahmat» oynasida telefonlar (CONFIG.PHONES) katta tugma bo'lib chiqadi.

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aviachipta — tez, arzon, ishonchli | Billur Fly Tour</title>
 <meta name="description" content="Istalgan davlatga aviachipta: yo'nalish va sanani tanlang, menejerimiz eng qulay variantlarni topib qo'ng'iroq qiladi. Billur Fly Tour.">
-<meta name="theme-color" content="#0E7C86">
+<meta name="theme-color" content="#0B3A9A">
 <meta property="og:title" content="Billur Fly Tour — aviachipta: tez, arzon, ishonchli">
 <meta property="og:description" content="Yo'nalish va sanani tanlang — menejerimiz variantlarni topib qo'ng'iroq qiladi.">
-<meta property="og:image" content="assets/img/wing-clouds.webp">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:image" content="assets/logo.webp">
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -17,8 +17,8 @@
 <!-- Meta Pixel CONFIG.PIXEL_ID to'ldirilganda skript oxirida yuklanadi (Billur datasetining ID si hali berilmagan). -->
 <style>
 :root{
-  --brand:#0E7C86; --brand-d:#0A636B; --brand-l:#E3F3F4;
-  --accent:#FF6B1A;
+  --brand:#0B3A9A; --brand-d:#082C75; --brand-l:#E6EDFB;
+  --gold:#DDB24A; --gold-d:#C99C32; --accent:#DDB24A;
   --ink:#0B0B0C; --muted:#7D7F86; --muted-2:#A6A8AE;
   --bg:#ECECEC; --panel:#F6F6F6; --white:#fff; --line:#DCDCDC;
   --r:40px; --r-md:28px; --r-sm:20px; --gap:12px; --wrap:1440px;
@@ -53,6 +53,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-black{background:var(--ink);color:#fff}.btn-black:hover{background:#26262a}
 .btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:var(--brand-d)}
+.btn-gold{background:var(--gold);color:#0B0B0C;font-weight:600}.btn-gold:hover{background:var(--gold-d)}
 .btn-white{background:#fff;color:var(--ink)}
 .btn-line{border:1.5px solid var(--ink)}.btn-line:hover{background:var(--ink);color:#fff}
 .btn .ico{width:20px;height:20px}
@@ -60,9 +61,9 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 /* header */
 .header{position:sticky;top:0;z-index:50;padding:var(--gap) 0 0;pointer-events:none}
 .header .bar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px;padding:0 14px 0 26px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4)}
-.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:600;font-size:22px;letter-spacing:-.03em}
-.logo .lm{width:36px;height:36px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center}
-.logo .lm .ico{width:20px;height:20px;stroke-width:1.8}
+.logo{display:flex;align-items:center}
+.logo img{width:52px;height:52px;border-radius:16px;object-fit:cover}
+.footer .logo img{width:84px;height:84px;border-radius:22px}
 .nav{display:flex;gap:30px;font-weight:500;font-size:16px}
 .nav a{color:var(--muted)}.nav a:hover{color:var(--ink)}
 .header .right{display:flex;gap:8px;align-items:center}
@@ -73,7 +74,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .hero-l{padding:48px 48px 40px;display:flex;flex-direction:column;gap:30px}
 .tagline{display:flex;align-items:center;gap:10px;font-weight:500}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:ping 2.2s infinite}
-@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,107,26,0)}100%{box-shadow:0 0 0 0 rgba(255,107,26,0)}}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(221,178,74,0)}100%{box-shadow:0 0 0 0 rgba(221,178,74,0)}}
 .hero-l h1 span{color:var(--brand)}
 .hero-r{min-height:560px}
 .hero-r::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,transparent 60%,rgba(0,0,0,.5));pointer-events:none}
@@ -88,7 +89,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .trip input{position:absolute;opacity:0;pointer-events:none}
 .trip label{height:42px;border-radius:999px;display:grid;place-items:center;font-weight:500;font-size:15px;cursor:pointer;transition:.15s}
 .trip input:checked + label{background:var(--ink);color:#fff}
-.trip input:focus-visible + label{outline:3px solid rgba(14,124,134,.4)}
+.trip input:focus-visible + label{outline:3px solid rgba(11,58,154,.4)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row2.route{grid-template-columns:1fr 44px 1fr;align-items:end;gap:6px}
 .sf{display:block;background:#fff;border:1.5px solid transparent;border-radius:22px;padding:9px 18px 8px;transition:border-color .2s;min-width:0;position:relative}
@@ -234,8 +235,14 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 .success .ok{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff}
 .success .ok .ico{width:38px;height:38px;stroke-width:2.2}
 .success h3{font-weight:500;font-size:32px;letter-spacing:-.035em}
-.success p{color:var(--muted);margin:10px auto 22px;max-width:420px}
-.success .contacts{justify-content:center}
+.success .s-lead{color:var(--muted);margin:10px auto 22px;max-width:420px}
+.callnow{background:var(--brand-l);border-radius:var(--r-md);padding:20px 16px 16px;margin:0 auto;max-width:460px}
+.cn-t{font-weight:500;font-size:16px;margin:0 0 14px;line-height:1.3}
+.cn-list{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.cn-list .btn{height:72px;padding:0 12px;font-size:clamp(21px,6.3vw,29px);font-weight:600;letter-spacing:-.02em;background:var(--gold);color:#0B0B0C;width:100%}
+.cn-list .btn .ico{width:26px;height:26px}
+.cn-list .btn.tg{background:#fff;font-size:20px;height:60px}
+.success .hours{font-size:14px;color:var(--muted);margin:14px 0 0}
 .modal.done .modal-main{display:none}.modal.done .success{display:block}
 
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
@@ -253,7 +260,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
   body{font-size:16px}
   :root{--r:28px;--r-md:24px}
   .header .bar{height:60px;padding:0 10px 0 16px}
-  .logo{font-size:19px}.logo .lm{width:32px;height:32px}
+  .logo img{width:46px;height:46px;border-radius:14px}
   .header .btn{height:42px;padding:0 16px;font-size:15px}
   #hdr-phone{display:none}
   .hero-l{padding:28px 18px 18px;gap:22px}
@@ -271,7 +278,12 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
   .footer .panel{padding:28px 24px;flex-direction:column;align-items:flex-start}
   .row2{grid-template-columns:1fr}
   .row2.route{grid-template-columns:1fr 44px 1fr}
-  .row2.dates{grid-template-columns:1fr 1fr}
+  .row2.dates{grid-template-columns:1fr 1fr;gap:8px}
+  .sf{padding:9px 14px 8px}
+  .sf input[type=date]{font-size:15px;padding-right:0}
+  .sf input[type=date]::-webkit-calendar-picker-indicator{margin:0 0 0 2px;padding:0;width:18px}
+  h1.display{font-size:clamp(38px,11.5vw,52px)}
+  .trip{max-width:none}
   .reel{flex-basis:190px}
   .modal{padding:0;align-items:end}
   .modal-box{max-width:none;border-radius:28px 28px 0 0;max-height:94dvh;transform:translateY(100%)}
@@ -287,7 +299,6 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 @media (max-width:460px){
   .row2.route{grid-template-columns:1fr;gap:6px}
   .swap{margin:-14px auto -14px;z-index:2;position:relative;width:40px;height:40px}
-  .row2.dates{grid-template-columns:1fr}
   .dests{grid-template-columns:1fr}.dest.wide{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
@@ -316,7 +327,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 <header class="header">
   <div class="wrap">
     <div class="bar">
-      <a class="logo" href="#top" aria-label="Billur Fly Tour"><span class="lm"><svg class="ico"><use href="#i-plane"/></svg></span>Billur Fly Tour</a>
+      <a class="logo" href="#top" aria-label="Billur Fly Tour"><img src="assets/logo.webp" alt="Billur Fly Tour" width="52" height="52"></a>
       <nav class="nav">
         <a href="#how">Qanday ishlaydi</a>
         <a href="#destinations">Yo'nalishlar</a>
@@ -325,7 +336,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
       </nav>
       <div class="right">
         <a class="btn btn-line" id="hdr-phone" hidden href="#"><svg class="ico"><use href="#i-phone"/></svg><span></span></a>
-        <a class="btn btn-black" href="#search" data-go>Chipta topish</a>
+        <a class="btn btn-gold" href="#search" data-go>Chipta topish</a>
       </div>
     </div>
   </div>
@@ -348,7 +359,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
         </div>
         <div class="row2 dates">
           <label class="sf" id="sf-dep"><small>Ketish sanasi</small><input id="depart" name="depart" type="date"></label>
-          <label class="sf" id="sf-back"><small>Qaytish <span style="font-weight:400">(ixtiyoriy)</span></small><input id="back" name="back" type="date"></label>
+          <label class="sf" id="sf-back"><small>Qaytish</small><input id="back" name="back" type="date"></label>
         </div>
         <label class="flex"><input type="checkbox" id="flexible"> Sana aniq emas — variantlarni ko'rib chiqaman</label>
         <div class="pax" id="pax">
@@ -361,8 +372,8 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
           </div>
         </div>
         <p class="s-err" id="s-err" role="alert" hidden></p>
-        <button class="btn btn-brand" type="submit"><svg class="ico"><use href="#i-search"/></svg>Chipta narxini bilish</button>
-        <p class="s-note">Keyingi qadamda faqat ism va telefon so'raymiz. Ariza qoldirish bepul.</p>
+        <button class="btn btn-gold" type="submit"><svg class="ico"><use href="#i-search"/></svg>Chipta narxini bilish</button>
+        <p class="s-note">Qaytish sanasi ixtiyoriy. Keyingi qadamda faqat ism va telefon so'raymiz.</p>
       </form>
       <datalist id="dl-from"><option value="Toshkent"><option value="Samarqand"><option value="Buxoro"><option value="Andijon"><option value="Namangan"><option value="Farg'ona"><option value="Qarshi"><option value="Urganch"><option value="Nukus"><option value="Termiz"><option value="Navoiy"></datalist>
       <datalist id="dl-to"><option value="Istanbul"><option value="Antalya"><option value="Dubay"><option value="Bali"><option value="Bangkok"><option value="Phuket"><option value="Kuala-Lumpur"><option value="Seul"><option value="Maldiv orollari"><option value="Boku"><option value="Tbilisi"><option value="Moskva"><option value="Sankt-Peterburg"><option value="Sharm-el-Sheyx"><option value="Hurgada"><option value="Dehli"><option value="Goa"><option value="Pekin"><option value="Tokio"><option value="Singapur"><option value="Kolombo"><option value="Kair"><option value="Parij"><option value="Rim"><option value="London"><option value="Nyu-York"></datalist>
@@ -442,7 +453,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
   <section class="sec">
     <div class="panel brand final">
       <div><h2 class="display" style="font-size:clamp(38px,5vw,72px)">Chipta kerakmi?</h2><p>Yo'nalish va sanani yozing — menejerimiz variantlarni topib, sizga qo'ng'iroq qiladi.</p></div>
-      <div class="acts"><a class="btn btn-white" href="#search" data-go>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+      <div class="acts"><a class="btn btn-gold" href="#search" data-go>Chipta topish <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     </div>
   </section>
 </main>
@@ -450,14 +461,14 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
 <footer class="footer">
   <div class="wrap"><div class="panel gray">
     <div>
-      <a class="logo" href="#top"><span class="lm"><svg class="ico"><use href="#i-plane"/></svg></span>Billur Fly Tour</a>
+      <a class="logo" href="#top" aria-label="Billur Fly Tour"><img src="assets/logo.webp" alt="Billur Fly Tour" width="84" height="84" loading="lazy"></a>
       <small style="margin-top:14px"><span id="legal"></span><span id="addr"></span><span id="hours"></span><a id="privacy-link" href="privacy.html">Maxfiylik siyosati</a> · <span id="year"></span></small>
     </div>
     <div class="fp" id="foot-contacts"></div>
   </div></div>
 </footer>
 
-<div class="mbar" id="mbar"><a class="btn btn-brand" href="#search" data-go>Chipta narxini bilish</a><a class="btn btn-black call" id="mbar-call" hidden href="#" aria-label="Qo'ng'iroq"><svg class="ico"><use href="#i-phone"/></svg></a></div>
+<div class="mbar" id="mbar"><a class="btn btn-gold" href="#search" data-go>Chipta narxini bilish</a><a class="btn btn-black call" id="mbar-call" hidden href="#" aria-label="Qo'ng'iroq"><svg class="ico"><use href="#i-phone"/></svg></a></div>
 
 <div class="vbox" id="vbox" aria-hidden="true"><button class="modal-close" data-vclose aria-label="Yopish"><svg class="ico"><use href="#i-x"/></svg></button><div class="vbox-frame" id="vframe"></div></div>
 
@@ -476,7 +487,7 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
           <div class="phone-wrap"><span class="pre">+998</span><input class="input" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="90 123 45 67"></div>
           <div class="err-msg" id="phone-err">Telefon raqamni to'liq kiriting</div></div>
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button class="btn btn-brand" type="submit" style="width:100%"><span class="btn-label">Narxni bilish</span><span class="spinner"></span><span class="btn-wait">Yuborilmoqda…</span></button>
+        <button class="btn btn-gold" type="submit" style="width:100%"><span class="btn-label">Narxni bilish</span><span class="spinner"></span><span class="btn-wait">Yuborilmoqda…</span></button>
         <p class="expect" id="expect">Ariza yuborilgach, menejerimiz variantlar bilan sizga qo'ng'iroq qiladi. Telefoningiz yoningizda bo'lsin.</p>
         <p class="rate-msg" id="rate-msg" role="status" hidden></p>
         <div class="form-error" id="form-error" role="alert" hidden>
@@ -490,9 +501,12 @@ h2.display{font-size:clamp(38px,5.2vw,78px)}
     <div class="success" aria-live="polite">
       <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
       <h3><span id="thanks-name">Rahmat</span>, arizangiz qabul qilindi!</h3>
-      <p>Menejerimiz tez orada sizga qo'ng'iroq qiladi. Telefoningiz yoningizda bo'lsin.</p>
+      <p class="s-lead">Menejerimiz tez orada sizga qo'ng'iroq qiladi. Telefoningiz yoningizda bo'lsin.</p>
+      <div class="callnow" id="callnow" hidden>
+        <p class="cn-t">Kutishni istamasangiz — o'zingiz qo'ng'iroq qiling:</p>
+        <div class="cn-list" id="ok-contacts"></div>
+      </div>
       <p class="hours" id="work-hours" hidden></p>
-      <div class="contacts" id="ok-contacts"></div>
     </div>
   </div>
 </div>
@@ -548,7 +562,9 @@ const CONFIG = {
   }
   $('#foot-contacts').innerHTML = contactBtns('btn-line');
   $('#fe-contacts').innerHTML = contactBtns('btn-line');
-  $('#ok-contacts').innerHTML = contactBtns('btn-line');
+  $('#ok-contacts').innerHTML = contactBtns('');
+  $$('#ok-contacts a').forEach(a => a.classList.toggle('tg', !a.href.startsWith('tel:')));
+  $('#callnow').hidden = !CONFIG.PHONES.length && !CONFIG.TELEGRAM;
   if (CONFIG.LEGAL) $('#legal').innerHTML = esc(CONFIG.LEGAL) + '<br>';
   if (CONFIG.ADDRESS) $('#addr').innerHTML = esc(CONFIG.ADDRESS) + (CONFIG.MAP_URL ? ` · <a href="${esc(CONFIG.MAP_URL)}" target="_blank" rel="noopener">Xaritada</a>` : '') + '<br>';
   if (CONFIG.WORK_HOURS) { $('#hours').textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; $('#hours').after(document.createElement('br')); const wh = $('#work-hours'); wh.textContent = 'Ish vaqti: ' + CONFIG.WORK_HOURS; wh.hidden = false; }
