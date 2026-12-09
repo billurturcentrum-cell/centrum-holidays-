@@ -336,7 +336,6 @@ h2.display{font-size:clamp(34px,4.4vw,64px)}
       <nav class="nav">
         <a href="#tours">Turlar</a>
         <a href="#flights">Aviachipta</a>
-        <a href="#faq">Savollar</a>
       </nav>
       <div class="right">
         <a class="btn btn-line" id="hdr-phone" hidden href="#"><svg class="ico"><use href="#i-phone"/></svg><span></span></a>
@@ -430,14 +429,6 @@ h2.display{font-size:clamp(34px,4.4vw,64px)}
     <div class="panel"><div class="sec-head"><h2 class="display">Mijozlar<br>fikri</h2><p class="lead">Haqiqiy mijozlarimiz haqida.</p></div><div style="padding:0 var(--gap) 28px"><div class="reels" id="reels"></div></div></div>
   </section>
 
-  <section class="sec" id="faq">
-    <div class="panel"><div class="sec-head">
-      <h2 class="display">Ko'p<br>so'raladigan</h2>
-      <p class="lead">Savolingiz bo'lsa, menejerimiz qo'ng'iroqda to'liq javob beradi.</p>
-    </div>
-    <div class="faq" id="faq-list"></div></div>
-  </section>
-
   <section class="sec">
     <div class="panel brand final">
       <div><h2 class="display" style="font-size:clamp(38px,5vw,72px)">Chipta kerakmi?</h2><p>Yo'nalish va sanani yozing — menejerimiz variantlarni topib, sizga qo'ng'iroq qiladi.</p></div>
@@ -523,13 +514,6 @@ const CONFIG = {
   LEGAL: "\"BILLUR FLY TOUR\" MChJ · STIR 312219304",
   FACTS: [],                    // tasdiqlangan raqamlar, masalan [{n:"5 yil", t:"bozorda"}] — bo'sh bo'lsa bo'lim yashiriladi
   VIDEOS: [],                   // [{id:"YouTubeID", title:"..."}] — haqiqiy mijoz videolari; bo'sh bo'lsa bo'lim yashiriladi
-  FAQ: [
-    { q:"Ariza qoldirsam, nima bo'ladi?", a:"Menejerimiz ko'rsatgan telefon raqamingizga qo'ng'iroq qilib, yo'nalishingiz bo'yicha variantlarni aytadi va savollaringizga javob beradi." },
-    { q:"Ariza uchun to'lov kerakmi?", a:"Yo'q. Ariza qoldirish bepul va hech narsaga majbur qilmaydi." },
-    { q:"Sanani aniq bilmasam-chi?", a:"Muammo emas: «Sana aniq emas» belgisini qo'ying yoki taxminiy ketish sanasini kiriting — menejer qo'ng'iroqda moslashtiradi." },
-    { q:"Bolalar va chaqaloqlar bilan uchsam bo'ladimi?", a:"Ha. Yo'lovchilar bo'limida kattalar, bolalar (2–11 yosh) va chaqaloqlar (2 yoshgacha) sonini belgilang. Shartlar aviakompaniyaga qarab farq qilishi mumkin — menejer aniqlab beradi." },
-    { q:"Ro'yxatda yo'q shaharga ham chipta topasizlarmi?", a:"Qidiruvga istalgan shahar yoki davlatni yozing. Ariza qabul qilinadi, menejer imkoniyatni tekshirib aytadi." }
-  ]
 };
 /* ============================================== */
 
@@ -567,8 +551,6 @@ const CONFIG = {
 
   /* ---- Bo'limlar: faktlar, videolar, FAQ ---- */
   if (CONFIG.FACTS.length) { const f = $('#facts'); f.innerHTML = CONFIG.FACTS.map(x => `<div class="fact"><span>${esc(x.t)}</span><b>${esc(x.n)}</b></div>`).join(''); f.hidden = false; }
-  $('#faq-list').innerHTML = CONFIG.FAQ.map(x => `<details><summary>${esc(x.q)}<svg class="ico"><use href="#i-plus"/></svg></summary><p>${esc(x.a)}</p></details>`).join('');
-  $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
   const vbox = $('#vbox'), vframe = $('#vframe');
   if (CONFIG.VIDEOS.length) {
     $('#videos').hidden = false;
