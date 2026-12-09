@@ -61,11 +61,15 @@ function doPost(e) {
     const seen = cache.get(key) || props.getProperty(key);
     if (seen) return json({ ok: true, lead_id: Number(seen), duplicate: true });
 
-    const leadId = createLead(req, props.getProperty('AMO_TOKEN'));
+    const token = props.getProperty('AMO_TOKEN');
+    const created = createLead(req, token);
+    const leadId = created.id;
     cache.put(key, String(leadId), 21600);
     props.setProperty(key, String(leadId));
     cleanupOldKeys(props);
-    sendMetaLead(req, leadId, props);   // lid saqlangandan KEYIN; xatosi javobga ta'sir qilmaydi
+    // Bitim saqlangandan KEYIN: CRM izohi va Meta CAPI Lead parallel yuboriladi (tezroq).
+    // Ularning xatosi javobga ta'sir qilmaydi.
+    afterLead(created.note, metaLeadRequest(req, leadId, props));
     return json({ ok: true, lead_id: leadId, duplicate: false });
   } catch (err) {
     console.error('amo_error', String(err && err.message || err).slice(0, 300));   // shaxsiy ma'lumotsiz
@@ -145,18 +149,33 @@ function createLead(r, token) {
   ];
   UTM_KEYS.concat(CLICK_KEYS).forEach(k => { if (r[k]) lines.push(k + ': ' + clean(r[k], 250)); });
   if (r.page) lines.push('Sahifa: ' + clean(r.page, 300));
-  const note = amo('post', '/api/v4/leads/notes',
+  const note = amoRequest('post', '/api/v4/leads/notes',
     [{ entity_id: leadId, note_type: 'common', params: { text: lines.join('\n') } }], token);
-  if (note.code !== 200) console.error('note_error', note.code);
-  return leadId;
+  return { id: leadId, note: note };
 }
 
-// Meta Conversions API: Lead. event_id brauzerdagi fbq eventID bilan bir xil ('lead_' + lead_id) → dedup.
+// Izoh va CAPI bir vaqtda. fetchAll yiqilsa — izoh alohida qayta yuboriladi.
+function afterLead(noteReq, metaReq) {
+  const reqs = [noteReq].concat(metaReq ? [metaReq] : []);
+  try {
+    const out = UrlFetchApp.fetchAll(reqs);
+    if (out[0].getResponseCode() !== 200) console.error('note_error', out[0].getResponseCode());
+    if (out[1] && out[1].getResponseCode() !== 200) console.error('capi_error', out[1].getResponseCode(), out[1].getContentText().slice(0, 300));
+  } catch (err) {
+    console.error('after_lead_exception', String(err && err.message || err).slice(0, 200));
+    try {
+      const r = UrlFetchApp.fetch(noteReq.url, noteReq);
+      if (r.getResponseCode() !== 200) console.error('note_error', r.getResponseCode());
+    } catch (e) { console.error('note_exception', String(e && e.message || e).slice(0, 200)); }
+  }
+}
+
+// Meta Conversions API: Lead so'rovi (afterLead yuboradi). event_id brauzerdagi fbq eventID bilan bir xil ('lead_' + lead_id) → dedup.
 // Ism va telefon faqat SHA-256 xesh holida ketadi; logga shaxsiy ma'lumot yozilmaydi.
-function sendMetaLead(r, leadId, props) {
+function metaLeadRequest(r, leadId, props) {
   try {
     const token = props.getProperty('META_CAPI_TOKEN');
-    if (!token) return;
+    if (!token) return null;
     const ud = {
       ph: [sha256(r.phone.replace(/\D/g, ''))],
       client_user_agent: clean(r.user_agent, 400) || undefined,
@@ -178,13 +197,14 @@ function sendMetaLead(r, leadId, props) {
     };
     const test = props.getProperty('META_TEST_EVENT_CODE');
     if (test) body.test_event_code = test;
-    const res = UrlFetchApp.fetch('https://graph.facebook.com/' + META_API + '/' + META_PIXEL_ID + '/events', {
+    return {
+      url: 'https://graph.facebook.com/' + META_API + '/' + META_PIXEL_ID + '/events',
       method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
       headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true
-    });
-    if (res.getResponseCode() !== 200) console.error('capi_error', res.getResponseCode(), res.getContentText().slice(0, 300));
+    };
   } catch (err) {
     console.error('capi_exception', String(err && err.message || err).slice(0, 200));
+    return null;
   }
 }
 
@@ -207,10 +227,15 @@ function findContactByPhone(phone, token) {
   return null;
 }
 
-function amo(method, path, body, token) {
-  const opt = { method: method, headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
+function amoRequest(method, path, body, token) {
+  const opt = { url: 'https://' + AMO_DOMAIN + path, method: method, headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true };
   if (body) { opt.contentType = 'application/json'; opt.payload = JSON.stringify(body); }
-  const r = UrlFetchApp.fetch('https://' + AMO_DOMAIN + path, opt);
+  return opt;
+}
+
+function amo(method, path, body, token) {
+  const opt = amoRequest(method, path, body, token);
+  const r = UrlFetchApp.fetch(opt.url, opt);
   return { code: r.getResponseCode(), text: r.getContentText() };
 }
 
