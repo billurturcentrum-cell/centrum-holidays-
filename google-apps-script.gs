@@ -16,6 +16,13 @@
  *    Deploy → ruxsatlarni tasdiqlang → "Web app URL" (…/exec) ni nusxalang.
  * 4. URL index.html dagi CONFIG.LEAD_ENDPOINT ga qo'yiladi.
  *
+ * 5. Meta Conversions API (ixtiyoriy, lekin reklama uchun kerak):
+ *      Script Properties → META_CAPI_TOKEN = Events Manager → dataset 1211019641494005 →
+ *      Settings → Conversions API → Generate access token.
+ *    Sinov paytida qo'shimcha: META_TEST_EVENT_CODE = Test events sahifasidagi kod (TEST12345).
+ *    Sinovdan keyin META_TEST_EVENT_CODE ni O'CHIRING (aks holda eventlar faqat Test events'ga tushadi).
+ *    Token bo'lmasa yoki CAPI xato bersa — lid baribir saqlanadi va ok:true qaytadi.
+ *
  * Kodni yangilaganda: Deploy → Manage deployments → ✏ → Version: New version → Deploy (URL o'zgarmaydi).
  */
 
@@ -32,6 +39,8 @@ const TZ = 'Asia/Tashkent';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
 const CLICK_KEYS = ['fbclid', 'gclid', 'ttclid'];
 const TRACK_CODES = { fbclid: 'FBCLID', gclid: 'GCLID' };
+const META_PIXEL_ID = '1211019641494005';   // Centrum Holidays Umra dataset (maxfiy emas)
+const META_API = 'v26.0';
 
 function doPost(e) {
   let req;
@@ -56,6 +65,7 @@ function doPost(e) {
     cache.put(key, String(leadId), 21600);
     props.setProperty(key, String(leadId));
     cleanupOldKeys(props);
+    sendMetaLead(req, leadId, props);   // lid saqlangandan KEYIN; xatosi javobga ta'sir qilmaydi
     return json({ ok: true, lead_id: leadId, duplicate: false });
   } catch (err) {
     console.error('amo_error', String(err && err.message || err).slice(0, 300));   // shaxsiy ma'lumotsiz
@@ -139,6 +149,48 @@ function createLead(r, token) {
     [{ entity_id: leadId, note_type: 'common', params: { text: lines.join('\n') } }], token);
   if (note.code !== 200) console.error('note_error', note.code);
   return leadId;
+}
+
+// Meta Conversions API: Lead. event_id brauzerdagi fbq eventID bilan bir xil ('lead_' + lead_id) → dedup.
+// Ism va telefon faqat SHA-256 xesh holida ketadi; logga shaxsiy ma'lumot yozilmaydi.
+function sendMetaLead(r, leadId, props) {
+  try {
+    const token = props.getProperty('META_CAPI_TOKEN');
+    if (!token) return;
+    const ud = {
+      ph: [sha256(r.phone.replace(/\D/g, ''))],
+      client_user_agent: clean(r.user_agent, 400) || undefined,
+      fbp: /^fb\.\d\.\d+\.\d+$/.test(r.fbp || '') ? r.fbp : undefined,
+      fbc: /^fb\.\d\.\d+\.\S+$/.test(r.fbc || '') ? clean(r.fbc, 500) : undefined
+    };
+    const fn = String(r.name || '').trim().split(/\s+/)[0].toLowerCase().replace(/[^\p{L}]/gu, '');
+    if (fn) ud.fn = [sha256(fn)];
+    const url = /^https:\/\//.test(r.event_source_url || '') ? clean(r.event_source_url, 1000) : clean(r.page, 300);
+    const body = {
+      data: [{
+        event_name: 'Lead',
+        event_time: Math.floor(Date.now() / 1000),
+        event_id: 'lead_' + leadId,
+        action_source: 'website',
+        event_source_url: url || undefined,
+        user_data: ud
+      }]
+    };
+    const test = props.getProperty('META_TEST_EVENT_CODE');
+    if (test) body.test_event_code = test;
+    const res = UrlFetchApp.fetch('https://graph.facebook.com/' + META_API + '/' + META_PIXEL_ID + '/events', {
+      method: 'post', contentType: 'application/json', payload: JSON.stringify(body),
+      headers: { Authorization: 'Bearer ' + token }, muteHttpExceptions: true
+    });
+    if (res.getResponseCode() !== 200) console.error('capi_error', res.getResponseCode(), res.getContentText().slice(0, 300));
+  } catch (err) {
+    console.error('capi_exception', String(err && err.message || err).slice(0, 200));
+  }
+}
+
+function sha256(s) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s, Utilities.Charset.UTF_8)
+    .map(b => ('0' + (b & 0xff).toString(16)).slice(-2)).join('');
 }
 
 function findContactByPhone(phone, token) {
